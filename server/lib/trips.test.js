@@ -23,16 +23,32 @@ import {
   activeTripOrAdopt,
   buildNextTripList,
   seedItem,
+  saveTripItems,
+  importGuestTrips,
+  IMPORT_MAX_TRIPS,
 } from './trips.js';
+import { sanitizeList } from './cartEdit.js';
 import { nonEmpty } from './testGuards.js';
 
 /* ═══════════════ A fake Supabase, honest about the one constraint that matters ═══════════════ */
 
-function fakeClient() {
+/**
+ * @param {object} [seed]
+ * @param {object} [seed.legacyList]  a pre-trips `shopping_lists.list`, for the adoption
+ *   and import paths. **The fake is table-AWARE from here on**: it used to ignore the
+ *   table name entirely and answer every `from()` out of the trips array, which was
+ *   harmless while trips was the only table this file touched and is not harmless now that
+ *   `importGuestTrips` reads `shopping_lists` to adopt. A fake that answers the wrong table
+ *   with plausible data is the findings family in miniature.
+ */
+function fakeClient({ legacyList = null } = {}) {
   const rows = [];
+  const lists = legacyList ? [{ user_id: USER, list: legacyList }] : [];
   const api = {
     rows,
-    from() {
+    lists,
+    from(table) {
+      const store = table === 'shopping_lists' ? lists : rows;
       let filters = [];
       let order = null;
       let limit = null;
@@ -43,25 +59,36 @@ function fakeClient() {
         order(col, opts) { order = [col, opts?.ascending !== false]; return q; },
         limit(n) { limit = n; return q; },
         single() { return q.then((r) => ({ data: r.data?.[0] ?? r.data ?? null, error: r.error })); },
-        insert(row) {
+        // PostgREST's tolerant single: no row is `null`, not an error.
+        maybeSingle() { return q.single(); },
+        insert(input) {
           // THE PARTIAL UNIQUE INDEX, enforced here too. Without it this fake would happily
           // hold two active trips and the test would pass while production rejected the write.
-          if (row.status === 'active' && rows.some((r) => r.user_id === row.user_id && r.status === 'active')) {
-            return { select: () => ({ single: async () => ({ data: null, error: { message: 'trips_one_active' } }) }) };
+          // Checked over the WHOLE batch before anything is pushed, so a rejected multi-row
+          // insert cannot leave half of itself behind — which a real one could not either.
+          const incoming = Array.isArray(input) ? input : [input];
+          const activeUsers = new Set(store.filter((r) => r.status === 'active').map((r) => r.user_id));
+          for (const row of incoming) {
+            if (row.status !== 'active') continue;
+            if (activeUsers.has(row.user_id)) return rejected({ message: 'trips_one_active' });
+            activeUsers.add(row.user_id);
           }
-          const full = { started_at: new Date().toISOString(), completed_at: null, ...row };
-          rows.push(full);
-          return { select: () => ({ single: async () => ({ data: full, error: null }) }) };
+          const added = incoming.map((row) => {
+            const full = { started_at: new Date().toISOString(), completed_at: null, ...row };
+            store.push(full);
+            return full;
+          });
+          return resolved(added);
         },
         update(patch) {
           const upd = { eq(col, val) { filters.push([col, val]); return upd; },
             select() { return upd; },
-            async single() { const hit = api._match(filters)[0]; if (hit) Object.assign(hit, patch); return { data: hit || null, error: null }; },
-            then(res) { const hits = api._match(filters); hits.forEach((h) => Object.assign(h, patch)); return Promise.resolve({ data: hits, error: null }).then(res); } };
+            async single() { const hit = api._match(store, filters)[0]; if (hit) Object.assign(hit, patch); return { data: hit || null, error: null }; },
+            then(res) { const hits = api._match(store, filters); hits.forEach((h) => Object.assign(h, patch)); return Promise.resolve({ data: hits, error: null }).then(res); } };
           return upd;
         },
         then(resolve) {
-          let out = api._match(filters);
+          let out = api._match(store, filters);
           if (order) out = [...out].sort((a, b) => (order[1] ? 1 : -1) * String(a[order[0]] ?? '').localeCompare(String(b[order[0]] ?? '')));
           if (limit != null) out = out.slice(0, limit);
           return Promise.resolve({ data: out, error: null }).then(resolve);
@@ -69,14 +96,29 @@ function fakeClient() {
       };
       return q;
     },
-    _match(filters) {
-      return rows.filter((r) =>
+    _match(store, filters) {
+      return store.filter((r) =>
         filters.every(([c, v]) => (c === '__gte' ? String(r[v[0]] ?? '') >= String(v[1]) : r[c] === v))
       );
     },
   };
   return api;
 }
+
+/* An insert's result, awaitable either way: `.select().single()` for one row, `.select()`
+   awaited directly for a batch. Both spellings are in the shipping code. */
+const resolved = (added) => ({
+  select: () => ({
+    single: async () => ({ data: added[0] ?? null, error: null }),
+    then: (res) => Promise.resolve({ data: added, error: null }).then(res),
+  }),
+});
+const rejected = (error) => ({
+  select: () => ({
+    single: async () => ({ data: null, error }),
+    then: (res) => Promise.resolve({ data: null, error }).then(res),
+  }),
+});
 
 const USER = 'u1';
 const item = (name, over = {}) => ({ id: `x-${name}`, name, category: 'Added', checked: false, source: 'user', ...over });
@@ -242,4 +284,237 @@ test('an empty legacy list is not adopted — there is nothing to keep', async (
   const db = fakeClient();
   assert.equal(await adoptLegacyList(USER, { items: [] }, db), null);
   assert.equal(db.rows.length, 0);
+});
+
+/* ═══════════════ Bought-vs-skipped, across the boundary AND across a save ═══════════════
+
+   THE DEFECT THIS SECTION EXISTS FOR IS INVISIBLE TO A TEST THAT NEVER SAVES. `seedItem`
+   can stamp `boughtLast` correctly, the carry-forward rows can carry it, every assertion
+   over the returned object can pass — and the field can still be gone from the product,
+   because `sanitizeList` is a strict whitelist and a field it does not name is dropped on
+   the first write. So the assertions below are made on the far side of a real save and a
+   real read-back through the fake client, not on the value the seeder happened to return.
+
+   (`buildNextTripList` sanitizes its own output, so the whitelist is in fact load-bearing
+   one line before the seeder returns. That makes the first test here fail without the
+   whitelist entry too — which is welcome, and not the reason the round trip is written
+   out. The route is where the shopper's copy of the list is actually persisted, and that
+   is the path a regression would take.) */
+
+test('BOUGHT-VS-SKIPPED SURVIVES THE SAVE — the whole point, run as a round trip', async () => {
+  const db = fakeClient();
+
+  // A trip where one thing was bought and one thing was walked past.
+  const t1 = await insertTrip(USER, { items: [item('Blueberries'), item('Olive oil')] }, db);
+  t1.items = t1.items.map((i) => ({ ...i, checked: i.name === 'Blueberries' }));
+  await completeTrip(USER, db);
+
+  const seeded = buildNextTripList({ completed: await lastCompletedTrip(USER, db), scans: [] });
+
+  // The SAVE. This is what `POST /api/list` does to the shopper's list on every mutation,
+  // and it is the step that erased the field.
+  const t2 = await insertTrip(USER, {}, db);
+  await saveTripItems(t2.id, sanitizeList(seeded), db);
+
+  // The READ-BACK. Off the stored row, not off the object we just built.
+  const stored = nonEmpty((await activeTrip(USER, db)).items, 'stored items');
+  const berries = stored.find((i) => i.name === 'Blueberries');
+  const oil = stored.find((i) => i.name === 'Olive oil');
+
+  assert.equal(berries.boughtLast, true, 'they bought it — that has to survive the write');
+  assert.equal(oil.boughtLast, false, 'on the list, never ticked: the signal worth having');
+  assert.equal(berries.checked, false, 'and the NEW trip still starts unchecked');
+  assert.equal(oil.checked, false);
+});
+
+test('an item never seeded carries NO boughtLast — absent is not the same as skipped', () => {
+  // The tri-state. A row typed this morning has not skipped anything, and collapsing it
+  // into `false` would invent a week that never happened.
+  const typed = nonEmpty(sanitizeList({ items: [item('Bananas')] }).items, 'typed items')[0];
+  assert.equal('boughtLast' in typed, false);
+
+  // And a `false` is preserved rather than dropped, which the truthy-spread idiom used by
+  // every other optional field on the row would have got wrong.
+  const skipped = sanitizeList({ items: [item('Bananas', { boughtLast: false })] }).items[0];
+  assert.equal(skipped.boughtLast, false);
+});
+
+test('a carry-forward row is stamped bought; a swap SUGGESTION is not', () => {
+  const completed = { goal: null, items: [item('Blueberries', { checked: true })] };
+  const scans = [
+    { product_name: 'Canned sardines', tier: 'approved' },
+    { product_name: 'Toaster pastries', tier: 'swap_recommended' },
+  ];
+  const next = buildNextTripList({ completed, scans });
+
+  const carried = next.items.find((i) => i.name === 'Canned sardines');
+  assert.ok(carried, 'the scan came forward');
+  assert.equal(carried.boughtLast, true, 'it was scanned in the store, which is how we know');
+
+  const suggestion = next.items.find((i) => i.name.startsWith('Swap out:'));
+  assert.ok(suggestion, 'the flagged product is still offered');
+  assert.equal('boughtLast' in suggestion, false, 'they bought the product, not the suggestion');
+});
+
+test('boughtLast REPLACES, never accumulates — one hop is the whole claim', () => {
+  // A row that was skipped last week and bought this week reports bought. Carrying the old
+  // value forward would let a stale stamp ride under a name that says it is fresh.
+  const seeded = seedItem({ ...item('Olive oil'), checked: true, boughtLast: false });
+  assert.equal(seeded.boughtLast, true);
+
+  const dropped = seedItem({ ...item('Olive oil'), checked: false, boughtLast: true });
+  assert.equal(dropped.boughtLast, false);
+});
+
+/* ═══════════════ The conversion door ═══════════════
+
+   THE ORDER IS THE WHOLE FEATURE AND IT IS SILENTLY DESTRUCTIVE BACKWARDS, so the first
+   test here is a sequence rather than an assertion about a return value. Adoption is gated
+   on "has this user ever had a trip at all"; import writes trips. Land the archive first
+   and that gate closes forever, stranding the shopper's ACTIVE cart in
+   `shopping_lists.list` — the one list they were actually holding, lost, with nothing to
+   fail. Both halves live inside `importGuestTrips` for exactly that reason, and what this
+   asserts is that the live cart survives an import that happens in the same breath. */
+
+const guestTrip = (name, over = {}) => ({
+  clientId: `local-${name}`,
+  goal: null,
+  intro: '',
+  items: [item(name, { checked: true })],
+  startedAt: '2026-07-24T09:00:00.000Z',
+  completedAt: '2026-07-24T10:30:00.000Z',
+  ...over,
+});
+
+test('ADOPT THEN IMPORT — the live cart is not stranded by the archive landing', async () => {
+  const db = fakeClient({ legacyList: { goal: 'eating_cleaner', intro: '', items: [item('Bananas')] } });
+
+  const out = await importGuestTrips(USER, { trips: [guestTrip('Blueberries'), guestTrip('Olive oil')] }, db);
+  assert.equal(out.ok, true);
+  assert.equal(out.active, 'adopted', 'the cart they were holding became their active trip');
+  assert.equal(out.imported.length, 2, 'and both completed trips crossed');
+  assert.equal(out.seedable, true, '"same as last week" is true immediately');
+
+  // The assertion that would fail if the order were reversed: adoption would have found
+  // trips and declined, and this would be null.
+  const live = await activeTrip(USER, db);
+  assert.ok(live, 'THE ACTIVE CART SURVIVED');
+  assert.equal(live.items[0].name, 'Bananas');
+  assert.equal(nonEmpty(db.rows, 'trip rows').length, 3, 'one active, two archived');
+  assert.equal(db.rows.filter((r) => r.status === 'completed').length, 2);
+});
+
+test('and the imported archive is what the next trip seeds from', async () => {
+  const db = fakeClient();
+  await importGuestTrips(USER, { trips: [guestTrip('Blueberries')] }, db);
+  const last = await lastCompletedTrip(USER, db);
+  assert.ok(last, 'the converting guest has a last week');
+  const next = buildNextTripList({ completed: last, scans: [] });
+  const row = nonEmpty(next.items, 'seeded items')[0];
+  assert.equal(row.name, 'Blueberries');
+  assert.equal(row.boughtLast, true, 'their history came with it — that is the retention mechanic');
+});
+
+test('ONE SHOT — an account with trips is declined, not merged into', async () => {
+  const db = fakeClient();
+  await insertTrip(USER, { items: [item('Eggs')] }, db);
+
+  const out = await importGuestTrips(USER, { trips: [guestTrip('Blueberries')] }, db);
+  assert.equal(out.ok, false);
+  assert.equal(out.reason, 'has_trips', 'an account with history is not converting');
+  assert.equal(db.rows.length, 1, 'and nothing was written');
+});
+
+test('a replay is a decline, which is where the idempotency comes from', async () => {
+  const db = fakeClient();
+  const trips = [guestTrip('Blueberries')];
+  assert.equal((await importGuestTrips(USER, { trips }, db)).ok, true);
+  assert.equal((await importGuestTrips(USER, { trips }, db)).reason, 'has_trips');
+  assert.equal(db.rows.length, 1, 'no duplicate archive');
+});
+
+/* ── Forgery ── */
+
+test('THE YEAR 3000 CANNOT PIN ITSELF TO THE TOP OF "same as last week"', async () => {
+  // Not merely wrong-looking: `lastCompletedTrip` orders by completed_at desc, so an
+  // unclamped future timestamp becomes the thing EVERY future seed reads, forever, on an
+  // account that has since shopped for real.
+  const db = fakeClient();
+  await importGuestTrips(USER, {
+    trips: [
+      guestTrip('Forged', { completedAt: '3000-01-01T00:00:00.000Z' }),
+      guestTrip('Ancient', { completedAt: '1970-01-01T00:00:00.000Z', startedAt: '1970-01-01T00:00:00.000Z' }),
+    ],
+  }, db);
+
+  const now = Date.now();
+  const year = 365 * 24 * 60 * 60 * 1000;
+  for (const row of nonEmpty(db.rows, 'imported rows')) {
+    const at = Date.parse(row.completed_at);
+    assert.ok(at <= now + 1000, `${row.items[0].name}: clamped back to now`);
+    assert.ok(at >= now - year - 1000, `${row.items[0].name}: clamped forward to the floor`);
+    assert.ok(Date.parse(row.started_at) <= at, 'a trip cannot finish before it began');
+  }
+});
+
+test('status is SERVER-written — a client cannot post a second active trip', async () => {
+  const db = fakeClient({ legacyList: { items: [item('Bananas')] } });
+  await importGuestTrips(USER, {
+    trips: [guestTrip('Sneaky', { status: 'active' }), guestTrip('Also', { status: 'abandoned' })],
+  }, db);
+  assert.equal(db.rows.filter((r) => r.status === 'active').length, 1, 'only the adopted cart is active');
+  assert.equal(db.rows.filter((r) => r.status === 'completed').length, 2, 'the rest are completed, as written here');
+  assert.equal(db.rows.filter((r) => r.status === 'abandoned').length, 0);
+});
+
+test('every row goes through sanitizeList, so nothing can be invented', async () => {
+  const db = fakeClient();
+  await importGuestTrips(USER, {
+    trips: [guestTrip('Milk', {
+      items: [{
+        id: 'x', name: 'Whole milk', category: 'Added', checked: true, boughtLast: true,
+        source: 'admin', tier: 'kristy_says_yes', why: 'x'.repeat(500), invented: 'nope',
+      }],
+    })],
+  }, db);
+  const row = nonEmpty(db.rows, 'imported rows')[0].items[0];
+  assert.equal(row.source, 'user', 'an unrecognised source is rewritten');
+  assert.equal(row.tier, undefined, 'an invented tier does not survive the enum guard');
+  assert.equal(row.invented, undefined, 'and an unknown field is not a field');
+  assert.equal(row.why.length, 200, 'lengths are capped');
+  assert.equal(row.boughtLast, true, 'while the history the door exists to carry does');
+});
+
+test('an empty trip is skipped and SAID, never silently dropped', async () => {
+  const db = fakeClient();
+  const out = await importGuestTrips(USER, {
+    trips: [guestTrip('Real'), guestTrip('Hollow', { items: [] })],
+  }, db);
+  assert.equal(out.imported.length, 1);
+  assert.deepEqual(out.skipped, [{ clientId: 'local-Hollow', reason: 'empty' }]);
+});
+
+test('the cap is reported rather than applied quietly', async () => {
+  const db = fakeClient();
+  const many = Array.from({ length: IMPORT_MAX_TRIPS + 3 }, (_, i) => guestTrip(`Week ${i}`));
+  const out = await importGuestTrips(USER, { trips: many }, db);
+  assert.equal(out.imported.length, IMPORT_MAX_TRIPS);
+  assert.equal(out.skipped.length, 3, 'a cap nobody is told about reads as "we took everything"');
+  assert.equal(out.skipped.every((s) => s.reason === 'over_limit'), true);
+});
+
+test('clientId is echoed and never stored — it cannot become a row key', async () => {
+  const db = fakeClient();
+  const out = await importGuestTrips(USER, { trips: [guestTrip('Blueberries')] }, db);
+  assert.equal(out.imported[0].clientId, 'local-Blueberries', 'the client can mark what crossed');
+  assert.notEqual(out.imported[0].id, 'local-Blueberries', 'but the row id is ours');
+  assert.equal(nonEmpty(db.rows, 'imported rows')[0].clientId, undefined, 'and it is not persisted');
+});
+
+test('nothing to import is still a successful adoption', async () => {
+  const db = fakeClient({ legacyList: { items: [item('Bananas')] } });
+  const out = await importGuestTrips(USER, { trips: [] }, db);
+  assert.equal(out.ok, true);
+  assert.equal(out.active, 'adopted', 'a guest with no completed trips still keeps their cart');
+  assert.equal(out.seedable, false, 'and is honestly told there is no last week');
 });
