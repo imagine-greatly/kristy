@@ -3,7 +3,7 @@
 // feed sources its line 2 rests on, and the cart picks lintSections moved to follow three new fronts). Older batch
 // tests overlay these onto their own baselines with withTwoLine(), so each keeps guarding its
 // other fields while the rewrite itself stays pinned here: change a line on a card, change it here.
-// concern-deli also pins every edited field on its seven cards and two picks; beforeTwoLine
+// Concern batches also pin every edited card and pick field; beforeTwoLine
 // restores those fields for historical comparisons without changing their fixtures.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -393,11 +393,42 @@ export const TWO_LINE = {
   "label_cage_free": {
     "decision": "Pasture-raised eggs with a certifier seal over cage-free or free-range.",
     "buying_tips": [
+      "Cage-free, free-range and pasture-raised describe housing; feed claims are separate.",
+      "Look for soy-free or corn-free feed printed outright on pasture-raised eggs.",
+      "Next choose pasture-raised organic, then organic, then cage-free. Organic feed can still include soy and corn.",
       "Cage-free hens usually live indoors, and free-range sets no size or hours for the door.",
       "Cage-free means uncaged, usually indoors. It does not mean outdoor access.",
       "Free-range = some outdoor access, with the amount and quality undefined.",
       "For real outdoor time: ‘pasture-raised’ plus a certifier seal.",
       "For eggs both are defined terms; on other products they carry much less."
+    ],
+    "short_answer": "Cage-free, free-range and pasture-raised say nothing about what the hen ate. Look for pasture-raised with soy-free or corn-free feed printed outright. Next comes pasture-raised organic, then organic, then cage-free.",
+    "labels_decoded": [
+      {
+        "term": "Cage-free",
+        "meaning": "Out of cages, usually indoors and possibly crowded."
+      },
+      {
+        "term": "Free-range",
+        "meaning": "Some outdoor access, loosely defined and enforced."
+      },
+      {
+        "term": "Pasture-raised + certifier",
+        "meaning": "The one with real outdoor requirements and an auditor behind it."
+      }
+    ],
+    "sources": [
+      "USDA egg-labeling definitions",
+      "USDA FSIS ‘free-range’ guidance",
+      "Certified Humane / AWA space standards",
+      {
+        "name": "The Cornucopia Institute: Organic Egg Scorecard Criteria",
+        "url": "https://www.cornucopia.org/egg-scorecard-criteria/"
+      },
+      {
+        "name": "Consumer Reports: Egg Carton Labels Explained",
+        "url": "https://www.consumerreports.org/health/food-labeling/egg-carton-labels-explained-a1022347027/"
+      }
     ]
   },
   "label_grass_fed_term": {
@@ -410,13 +441,66 @@ export const TWO_LINE = {
     ]
   },
   "label_pasture_raised_feed": {
-    "decision": "Eggs printed ‘soy-free’ or ‘corn-free’ on the carton.",
+    "decision": "Pasture-raised eggs with ‘soy-free’ or ‘corn-free’ printed on the carton.",
     "buying_tips": [
       "Most pasture-raised hens still eat soy and corn; pasture describes space, not feed.",
+      "Look for pasture-raised plus soy-free or corn-free feed printed outright.",
+      "Next choose pasture-raised organic, then organic, then cage-free. Organic feed can still include soy and corn.",
+      "“Vegetarian fed” means no animal byproducts in the feed. It says nothing about pasture or time outdoors.",
+      "Hens on pasture eat insects and forage. A vegetarian-feed claim does not describe what they find outdoors.",
       "Space claims and feed claims are separate. Read the carton for both; one never implies the other.",
-      "If feed matters to you, look for “soy-free” or “corn-free” printed explicitly.",
-      "Organic requires organic feed, usually organic soy and corn. It answers how it was grown, not what it is.",
       "For beef, the equivalent word is grass-FINISHED. “Grass-fed” alone can still end on grain."
+    ],
+    "short_answer": "Most pasture-raised hens still eat soy and corn. Look for soy-free or corn-free printed outright, then organic. “Vegetarian fed” excludes animal byproducts from feed and says nothing about pasture or time outdoors.",
+    "detail": "USDA has no regulatory definition of “pasture-raised” at all; where it means something, it is because a third-party certifier defined it. Certified Humane, for instance, requires 108 square feet of outdoor space per hen. Those standards govern housing and outdoor access. They do not specify a ration. “Certified organic” reaches feed, and it requires the feed be organic, which in practice is usually organic soy and organic corn. Organic answers how the feed was grown; it does not answer what the feed is. This is the single widest gap between what a carton implies and what it guarantees, and it is why two cartons with identical front-of-pack language can come from birds raised on completely different diets. These labels tell you how much room the animal had and whether it got outside. If feed is what you care about, the word to look for is “soy-free”; it has to be printed, because nothing else on the carton implies it. “Vegetarian fed” means the feed contains no animal byproducts. It says nothing about pasture or time outdoors. Hens on pasture eat insects and forage. Look for pasture-raised plus a printed soy-free or corn-free feed claim, then pasture-raised organic, then organic, then cage-free.",
+    "labels_decoded": [
+      {
+        "term": "Cage-free",
+        "meaning": "Space claim. Out of cages, usually still indoors. Says nothing about feed."
+      },
+      {
+        "term": "Free-range",
+        "meaning": "Space claim. Some outdoor access, loosely defined. Says nothing about feed."
+      },
+      {
+        "term": "Pasture-raised",
+        "meaning": "Space claim. Real outdoor time when third-party certified. Says nothing about feed."
+      },
+      {
+        "term": "Soy-free / corn-free",
+        "meaning": "Names what is excluded from the feed. Each claim must be printed outright."
+      },
+      {
+        "term": "Certified organic",
+        "meaning": "Requires organic feed, typically organic soy and corn."
+      },
+      {
+        "term": "Vegetarian fed",
+        "meaning": "No animal byproducts in the feed. Says nothing about pasture or time outdoors."
+      }
+    ],
+    "pick_steps": [
+      "Find pasture-raised plus soy-free or corn-free feed printed outright.",
+      "Next choose pasture-raised organic, then organic, then cage-free.",
+      "Read “vegetarian fed” as no animal byproducts in feed; check outdoor claims separately."
+    ],
+    "science": "Cage-free, free-range and pasture-raised describe space, not feed. USDA has no regulatory definition of pasture-raised; certifiers set outdoor standards. Organic requires organic feed, usually soy and corn. Soy-free and corn-free must be printed. “Vegetarian fed” excludes animal byproducts from feed but says nothing about pasture or time outdoors. Hens on pasture eat insects and forage.",
+    "sources": [
+      "USDA FSIS labeling policy — no regulatory definition of “pasture-raised”",
+      "Certified Humane pasture-raised standards (outdoor space requirements)",
+      "USDA National Organic Program, 7 CFR 205.237 (livestock feed requirements)",
+      {
+        "name": "The Cornucopia Institute: Organic Egg Scorecard Criteria",
+        "url": "https://www.cornucopia.org/egg-scorecard-criteria/"
+      },
+      {
+        "name": "Consumer Reports: Egg Carton Labels Explained",
+        "url": "https://www.consumerreports.org/health/food-labeling/egg-carton-labels-explained-a1022347027/"
+      },
+      {
+        "name": "100 Days of Real Food: Egg Labels: What To Look For",
+        "url": "https://www.100daysofrealfood.com/egg-labels-whats-to-look-for/"
+      }
     ]
   },
   "label_organic_scope": {
@@ -1162,13 +1246,34 @@ export const TWO_LINE = {
     ]
   },
   "egg_duck_quail": {
-    "decision": "Clean, uncracked duck or quail eggs from a refrigerated case.",
+    "decision": "Pasture-raised duck or quail eggs from birds eating organic feed.",
     "buying_tips": [
+      "Look for printed soy-free or corn-free feed; otherwise choose organic feed.",
       "Quail eggs held at room temperature lose quality sharply, so cold matters.",
       "Open the carton and check that every shell is clean and uncracked.",
       "Buy from a refrigerated case and keep them cold at home.",
       "Plan a longer cooking time for duck eggs, which are larger than hen’s eggs.",
       "Cook duck and quail eggs until white and yolk are solid."
+    ],
+    "sources": [
+      "https://www.fsai.ie/news-and-alerts/latest-news/advice-issued-on-the-safe-consumption-of-duck-eggs",
+      "https://webarchive.library.unt.edu/eot2008/20090117011150mp_/http:/www.cfsan.fda.gov/~dms/fs-eggs.html",
+      "https://scielo.br/j/asas/a/BzZDRQJ9ZpDR4bvH53Z5qjf/?lang=en",
+      "https://www.americastestkitchen.com/how_tos/6577-duck-eggs-versus-chicken-eggs",
+      {
+        "name": "The Cornucopia Institute: Organic Egg Scorecard Criteria",
+        "url": "https://www.cornucopia.org/egg-scorecard-criteria/"
+      },
+      {
+        "name": "Consumer Reports: Egg Carton Labels Explained",
+        "url": "https://www.consumerreports.org/health/food-labeling/egg-carton-labels-explained-a1022347027/"
+      }
+    ],
+    "cart_pick": "Pasture-raised organic duck or quail eggs",
+    "pick_steps": [
+      "Pasture-raised: time outdoors on pasture, audited only with a certifier’s seal.",
+      "Organic: certified organic feed and outdoor access.",
+      "Check for clean, uncracked shells; buy cold and keep cold at home."
     ]
   },
   "ham": {
@@ -2104,8 +2209,29 @@ export const TWO_LINE = {
 
 // Existing consumers enumerate full cards, which have buying_tips and a two-line front.
 // Picks have only a decision. Keep their pins accessible as TWO_LINE[id] without changing
-// that enumeration contract; the test below checks every own property, including both picks.
+// that enumeration contract; the test below checks every own property, including picks.
 const PICK_PINS = {
+  "pick_egg_whites": {
+    "decision": "Whites from pasture-raised hens: soy-free feed, then organic; pasteurized per federal standard.",
+    "sources": [
+      {
+        "name": "USDA FSIS: Egg Products and Food Safety",
+        "url": "https://www.fsis.usda.gov/es/node/3373"
+      },
+      {
+        "name": "21 CFR 160.140, Egg whites",
+        "url": "https://www.law.cornell.edu/cfr/text/21/160.140"
+      },
+      {
+        "name": "The Cornucopia Institute: Organic Egg Scorecard Criteria",
+        "url": "https://www.cornucopia.org/egg-scorecard-criteria/"
+      },
+      {
+        "name": "Consumer Reports: Egg Carton Labels Explained",
+        "url": "https://www.consumerreports.org/health/food-labeling/egg-carton-labels-explained-a1022347027/"
+      }
+    ]
+  },
   "pick_sausage": {
     "decision": "Sausage with named meat and spices; celery powder supplies nitrite.",
     "sources": [
@@ -2158,11 +2284,11 @@ Object.defineProperties(TWO_LINE, Object.fromEntries(
   Object.entries(PICK_PINS).map(([id, pin]) => [id, { value: pin, enumerable: false }]),
 ));
 
-test('every full-card and concern-deli pick pin matches the live KB', () => {
+test('every full-card and concern pick pin matches the live KB', () => {
   const kb = JSON.parse(readFileSync(new URL('../../kristy_perimeter_kb.json', import.meta.url), 'utf8'));
   const cards = nonEmpty(kb.entries.filter((e) => e.kind !== 'pick'), 'full cards', 180);
-  const picks = ['pick_sausage', 'pick_jerky'];
-  const pinnedIds = nonEmpty(Object.getOwnPropertyNames(TWO_LINE), 'all two-line pins', 182);
+  const picks = ['pick_sausage', 'pick_jerky', 'pick_egg_whites'];
+  const pinnedIds = nonEmpty(Object.getOwnPropertyNames(TWO_LINE), 'all two-line pins', 183);
   assert.deepEqual(pinnedIds.toSorted(), [...cards.map((e) => e.id), ...picks].toSorted(), 'missing or stale pin');
   for (const id of pinnedIds) {
     const entry = kb.entries.find((e) => e.id === id);
@@ -2192,7 +2318,7 @@ export const beforeTwoLine = (e) => {
 
 // Concern batches add archived sources from docs/sources/concerns; older batches froze or
 // archived sources elsewhere, so they read each concern card's sources as of 5a53252.
-// concernDeli.test.js owns the new URLs.
-const CONCERN = new Set(['deli_meat_uncured', 'bacon', 'hot_dogs', 'ham', 'turkey_bacon', 'cured_pork', 'pick_sausage', 'pick_jerky', 'pork_cuts_and_enhanced']);
+// concernDeli.test.js and concernEggs.test.js own the new URLs.
+const CONCERN = new Set(['deli_meat_uncured', 'bacon', 'hot_dogs', 'ham', 'turkey_bacon', 'cured_pork', 'pick_sausage', 'pick_jerky', 'pork_cuts_and_enhanced', 'egg_duck_quail', 'label_cage_free', 'label_pasture_raised_feed', 'pick_egg_whites']);
 const PRE_CONCERN = JSON.parse(execFileSync('git', ['show', '5a53252:server/kristy_perimeter_kb.json'], { cwd: ROOT, maxBuffer: 64 << 20 }).toString());
 export const beforeConcern = (e) => (e && CONCERN.has(e.id) ? { ...e, sources: PRE_CONCERN.entries.find((x) => x.id === e.id).sources } : e);
