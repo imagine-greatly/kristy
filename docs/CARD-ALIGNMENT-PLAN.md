@@ -73,8 +73,8 @@ Dedupe already exists on both sides:
 
 A group card therefore needs only **aliases that cover each family member**, so every member row lands on one slug, plus a rendered check. Absorbed picks retire (picks never migrate), and their aliases move to the group card. If S8 shows a list surface that bypasses `Walk.collapse`, the produce milestone adds one iOS piece. That is not assumed here.
 
-### D6. No brand names in copy
-Every copy field is brand-free. Copy fields are all fields except `sources`, `aliases`, `asked_as`, `id`, `category` and `evidence_tier`. Brand names found in `detail`/`watch_out` (for example, the organ-blend detail) are rephrased into label words. Preserved fields are governed by the rewriting rule; Q2 asks Devon about them.
+### D6. Brand names only in `vetted_brands`
+Every other copy field is brand-free. Copy fields are all fields except `sources`, `aliases`, `asked_as`, `id`, `category` and `evidence_tier`. Brand names found in `detail`/`watch_out` (for example, the organ-blend detail) are rephrased into label words. Preserved fields are governed by the rewriting rule; Q2 asks Devon about them.
 
 ### D7. Avocado oil and seed oils
 Avocado oil is a skip alongside the seed oils. This is a settled Devon ruling: the label cannot prove the oil is pure. `evidence_tier` stays as each card has it, and the reason is printed as Kristy's standard. **No study search; no researcher row for avocado oil.**

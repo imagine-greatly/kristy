@@ -62,7 +62,7 @@ The top lines are `decision`, `cart_pick` (on a pick, its `decision`), and `buyi
 | 2. Nature first: fewer ingredients, natural fats only (butter, ghee, tallow, olive oil, coconut oil, never avocado oil), unfortified first | T2–T4, Q5, B12, B8 `potato_chips` | **C20**: no new line recommends avocado oil or a seed oil. `potato_chips` names a stance fat. |
 | 3. Per-item ladder, organic the floor, "the best version and a findable close second", "Kristy never refuses an item" | The ladder, T5, C16 | **C16 widened** from market-rung cards to every changed card. Produce fallback tips name what organic still allows *on that item*. `egg_labels` feed-first is confirmed by R1. Refusing an item is a failure. |
 | 4. Every item has an avoid list (incl. seed oils, celery powder, gums, glyphosate on oats and beans, citrus fungicide, apple wax, chlorine wash on greens, potato sprout inhibitors, rBST, ultra-pasteurization, packaging chemicals) | T6, C18, Revisit, B9–B13 | rBST is checked by R3 (S18). An avoid item past the cap of 3 moves to `detail` and is never cut. |
-| 5. Small over big, unnamed | Small growers | — |
+| 5. Small over big; Kristy-approved brand recs | Small growers | — |
 | 6. Neutral "look for"; "ask" only where a person exists; one holistic principle per aisle, never safety or handling trivia; every label term glossed | Look for, C17, L4 gloss | **New piece SR.** It rewrites the organic-first produce rule and the handling-trivia checks in `server/lib/sectionRules.json`. |
 | 7. Holistic and independent sources set the position; government gives raw fact; "a missing holistic angle → fetch sources for it, never cut it" | Holistic stance and sources, S table, Claim lock | Adds the American Grassfed Association (S17) and archived farmer, rancher and traditional-food-writer sources. **Every "goes to ship notes" for a source gap becomes "goes on the fetch list"**: the line waits for its source and is never dropped. |
 | 8. Guardrails (#2, #3, #9, no price, no first person) | Claim lock, C4, C14 | — |
@@ -149,7 +149,7 @@ The avoid lists are the concern register. They come from `docs/CONCERN-REGISTER.
 
 **Small growers, generically, never a brand.**
 - Cards stress small and local growers, farmers markets and small producers over national labels.
-- **Non-negotiable #9 is the line.** The app never names a brand, and no line says a named brand is worse.
+- **Non-negotiable #9 is the line.** No line says a named brand is worse; brands appear only as Kristy-approved recs.
   - Devon's own example, "driscoll berries are literally poison", is exactly the line we never cross.
   - No card names Driscoll's or any other brand.
   - No line calls any food "poison". That would break the no-treatment rule and the claim lock.

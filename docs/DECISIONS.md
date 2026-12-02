@@ -10,7 +10,7 @@
 
 ## The stance — locked 2026-10-20, never revisited
 
-**Stance, locked 2026-10-20:** nature first, closest to source; organic a floor; per-item ladder + avoid list; small over big, unnamed; holistic sources judge, government = raw fact; “look for”.
+**Stance, locked 2026-10-20:** nature first, closest to source; organic a floor; per-item ladder + avoid list; small over big; 3-5 named “Kristy approved” brands per card (small, mission-driven owners, no conglomerates, positives only; local trusted counts); holistic sources judge, government = raw fact; “look for”.
 
 Devon 2026-10-20: "lock it, you got it". Built from card alignment (10-14), cards talk (10-14),
 guided shopping (10-02), concern register (10-18), fewer ingredients (10-19), sourcing stance
@@ -58,7 +58,7 @@ guided shopping (10-02), concern register (10-18), fewer ingredients (10-19), so
    detected. Never repeat a mainstream reassurance ("conventional is fine", "safe levels",
    "heart-healthy" seed oils). A missing holistic angle → fetch sources for it, never cut it.
 8. **Guardrails that stay.** Claims are about the food (how it is grown and made), never what it
-   does to the body (#3). Every point traces to a source (#2). No brand names, no prices, no first person.
+   does to the body (#3). Every point traces to a source (#2). Brand names only as the Kristy-approved recs, no prices, no first person.
 
 ## Load-bearing decisions (do not regress these)
 
@@ -1526,3 +1526,5 @@ trial, trip count, ask or entitlement):*
    false mechanism to sound convincing, the claim is wrong. Enforced by `counterCardLint.js`.
 8. **No price, ever.** Budget means cost-conscious selection; relative terms only.
 9. **No negative claims about named brands.** Teach the label truth instead.
+
+2026-12-02: brands unnamed -> 3-5 named Kristy-approved brands per card (small, mission-driven owners; conglomerates out; positives only), why: concept locked by Devon.

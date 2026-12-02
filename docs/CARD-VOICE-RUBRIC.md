@@ -22,4 +22,4 @@ A broad item (chicken, beef, eggs) names the parameters of the healthiest versio
 6. **One job per field.** Decision/why/take carry sourcing. Cooking, storage and regulation text do not live there.
 
 ## Warm means
-Someone who has stood in that aisle many times and tells it plainly. No enthusiasm, no scolding, no fear, no "I", no price, no named brands.
+Someone who has stood in that aisle many times and tells it plainly. No enthusiasm, no scolding, no fear, no "I", no price, brand names only in the Kristy-approved recs.

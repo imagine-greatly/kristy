@@ -71,7 +71,7 @@ repo. A dropped session leaves work in a state, not an instruction; never infer 
 
 A **grocery coach for the whole store**: scans vet packaged food, counter answers unpackaged food (meat/fish/eggs/produce/dairy/bulk), cart is center, haul reads the trip.
 **Kristy is not a calorie tracker.** No macro cards, meal logging, “logged it” UI or macro chat asides (`macroGuard`).
-**Stance, locked 2026-10-20:** nature first, closest to source; organic a floor; per-item ladder + avoid list; small over big, unnamed; holistic sources judge, government = raw fact; “look for”.
+**Stance, locked 2026-10-20:** nature first, closest to source; organic a floor; per-item ladder + avoid list; small over big; 3-5 named “Kristy approved” brands per card (small, mission-driven owners, no conglomerates, positives only; local trusted counts); holistic sources judge, government = raw fact; “look for”.
 Accounts: `docs/DECISIONS.md`, “What Kristy is”/“The stance”.
 
 ## Non-negotiables
@@ -160,7 +160,7 @@ Phone/email: companion “Phone sign-in”.
 - After trial COUNTER FREE (full cards/ask/scans); Ruling F (2026-10-02): lists free (create/edit/compose/seed), shop mode members only (gate: `POST /trips/new`); retire `DEPTH_FIELDS`/`summarize()`/meter/teaser; haul free.
 - No partial list ever; counter no ask anywhere; `evaluatePremium` zero change; ask reconciliation `POST /trips/import`: **max and cap at 2 — `max(server, min(2, max(device, server)))`, never subtract, never re-arm.**
 - Nobody buys today: `canPurchase` = `identity == .member`, all guests, no SIWA token exchange; RevenueCat built (2026-08-15), never rebuild.
-- Today server: free summary (eyebrow/headline/do line/cart pick/tier sentence), scans/unlimited ask/browse/list; paid `why`/`look_for`/`watch_out`/`detail`/`kristy_take`/`labels_decoded`/`sources`, stripped pre-wire `summarize()`/`forViewer()`.
+- Today server: whole cards, scans, ask, browse, list all free; `summarize()`/`forViewer()` strip only `teaser`/`locked`.
 - List free/no save ask; call free/cost depth; never promote `watch_out`, make essential; `tier_note` sentence not chip, ≥5 words/not tier name.
 - Eight essentials full/unmetered, `ESSENTIALS` two/section, mark/keep authored order, never reorder; teaser geometry never words; separate `free_reads_used`, signed-out localStorage meter.
 - Guests `purchasable={false}` until sign-in works; ask fourth full-read tap, render ACTION required, `UPGRADE_COPY` one key/no chrome.
