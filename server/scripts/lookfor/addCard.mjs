@@ -4,11 +4,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectEntry } from '../../lib/counterCards.js';
-import { lintCard, lintPickSteps, lintLookforScope, lintTierNoteVsLookFor, words, MAX_ALIAS_WORDS } from '../../lib/counterCardLint.js';
+import { lintCard, lintPickSteps, lintVettedBrands, lintLookforScope, lintTierNoteVsLookFor, words, MAX_ALIAS_WORDS } from '../../lib/counterCardLint.js';
 
 const REQUIRED = ['id', 'title', 'aliases', 'category', 'question', 'decision', 'why', 'short_answer', 'detail',
   'evidence_tier', 'sources', 'kristy_take', 'buying_tips', 'pick_steps', 'science', 'labels_decoded', 'tier_note', 'asked_as'];
-const OPTIONAL = ['instead', 'cart_pick', 'watch_out', 'family', 'delta', 'eyebrow_short', 'card_why', 'deck'];
+const OPTIONAL = ['instead', 'cart_pick', 'watch_out', 'family', 'delta', 'eyebrow_short', 'card_why', 'deck', 'vetted_brands'];
 const ALLOWED = new Set([...REQUIRED, ...OPTIONAL]);
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim(); // = perimeter.js norm
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -75,7 +75,7 @@ export function checkAddCard(row, entries, { doLines, archiveDir, evidenceTiers 
   if (!doLine) err(`no do line for ${e.id} in lib/doLines.json (docs/do-lines-review.md + scripts/buildDoLines.js first)`);
   else {
     const card = projectEntry(e, { doLine });
-    for (const v of [...lintCard(card), ...lintPickSteps(e), ...lintLookforScope(e), ...lintTierNoteVsLookFor(card)]) err(`lint ${v.code}: ${v.detail ?? v.text ?? ''}`);
+    for (const v of [...lintCard(card), ...lintPickSteps(e), ...lintVettedBrands(e), ...lintLookforScope(e), ...lintTierNoteVsLookFor(card)]) err(`lint ${v.code}: ${v.detail ?? v.text ?? ''}`);
     // Two-line rule (scripts/twoLineCheck.js): line 1 the decision, line 2 the first Look for.
     const tip0 = e.buying_tips[0];
     if (words(e.decision) > 10) err(`two-line: decision ${words(e.decision)}w > 10`);

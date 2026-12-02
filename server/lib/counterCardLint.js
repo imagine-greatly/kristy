@@ -33,7 +33,7 @@ export const words = (s) => (String(s || '').match(/[\w’'-]+/g) || []).length;
 // in output.
 import perimeterKb from '../kristy_perimeter_kb.json' with { type: 'json' };
 import doLines from './doLines.json' with { type: 'json' };
-import { sectionForCategory, DEPTH_FIELDS } from './counterCards.js';
+import { sectionForCategory, DEPTH_FIELDS, VETTED_BRANDS_NOTE } from './counterCards.js';
 import { statesIn } from './listMatch.js';
 import { claimLockViolations } from './counterClaimLock.js';
 
@@ -832,7 +832,7 @@ export const PICK_FORBIDDEN_FIELDS = new Set([
   'family', 'delta',
   'asked_as', 'headline', 'why', 'tier_note', 'look_for', 'watch_out', 'detail',
   'kristy_take', 'labels_decoded', 'cart_pick', 'short_answer', 'buying_tips', 'question',
-  'evidence_tier', 'instead', 'card_why', 'eyebrow_short', 'pick_steps', 'science',
+  'evidence_tier', 'instead', 'card_why', 'eyebrow_short', 'pick_steps', 'science', 'vetted_brands',
   ...DEPTH_FIELDS.filter((f) => f !== 'sources'),
 ]);
 
@@ -1625,6 +1625,104 @@ const REDIRECT = [
   /\b(spend|save|put)\b[^.]{0,40}\b(money|budget)\b/i,
   /\b(money|budget)\b[^.]{0,30}\b(elsewhere|instead|toward|towards)\b/i,
 ];
+
+export const CERTIFIER_NAMES = Object.freeze([
+  'Certified Humane', 'American Grassfed Association', 'Animal Welfare Approved',
+  'Global Animal Partnership', 'Certified Organic', 'USDA Organic',
+  'Non-GMO Project Verified', 'Regenerative Organic Certified', 'Real Organic Project',
+  'Marine Stewardship Council', 'Certified Naturally Grown', 'Demeter', 'Marine Stewardship',
+]);
+
+export const CONGLOMERATE_OWNED = Object.freeze([
+  'PepsiCo', 'Pepsi', 'Tyson', 'JBS', 'Cargill', 'National Beef', 'Smithfield', 'Hormel',
+  'Nestle', 'Nestlé', 'Danone', 'Lactalis', 'Unilever', 'Kraft Heinz', 'General Mills',
+  'Kellogg', 'Kellanova', 'Conagra', 'Mars', 'Mondelez', 'Coca-Cola', 'Campbell', 'Bolton',
+]);
+
+// Unicode boundaries keep Nestlé whole, and avoid blocking names inside longer words.
+const VB_BLOCKED = new RegExp(
+  `(?<![\\p{L}\\p{N}_])(?:${CONGLOMERATE_OWNED.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\p{N}_])`,
+  'iu',
+);
+const VB_PRICE = /\$|\bprices?\b|\bcheap|\bcosts?\b|\bafford|\bdeal\b|\bsale\b/i;
+const VB_NEGATIVE = /\b(than|unlike|other brands?|big brands?|competitors?|worse|inferior|beats?)\b/i;
+const VB_STOPWORDS = new Set([
+  'that', 'with', 'this', 'from', 'have', 'each', 'your', 'more', 'they', 'them',
+  'also', 'into', 'only', 'over', 'than', 'then', 'when', 'will', 'been', 'were',
+]);
+const vbTokens = (text) => new Set(
+  (text.toLowerCase().match(/[a-z]{4,}/g) || []).filter((t) => !VB_STOPWORDS.has(t)),
+);
+
+function lintBrandVoice(text, fail) {
+  if (hasFirstPerson(text)) fail('VB_FIRST_PERSON', `no first person: "${text}"`);
+  if (text.includes('—')) fail('VB_EM_DASH', `no em-dash asides: "${text}"`);
+  const british = britishSpellings(text);
+  if (british.length) fail('COPY_BRITISH', `American spelling: ${british.join(', ')}`);
+  if (VB_PRICE.test(text)) fail('VB_PRICE', `no price claims: "${text}"`);
+  if (VB_NEGATIVE.test(text)) fail('VB_NEGATIVE', `positive brand facts only: "${text}"`);
+}
+
+/** Lint optional vetted brands on one entry. Empty is the passing state. */
+export function lintVettedBrands(entry) {
+  const e = entry || {};
+  const brands = e.vetted_brands;
+  const out = [];
+  const fail = (code, detail) => out.push({ code, detail });
+  if (brands == null) return out;
+  if (!Array.isArray(brands)) {
+    fail('VB_SHAPE', 'vetted_brands must be an array of 3-5 brands');
+    return out;
+  }
+  if (!brands.length) return out;
+  if (brands.length < 3 || brands.length > 5) fail('VB_SHAPE', 'vetted_brands must hold 3-5 brands');
+  const rung = vbTokens(['decision', 'pick_steps', 'buying_tips', 'tier_note']
+    .flatMap((f) => stringsIn(e[f])).join(' '));
+  const seen = new Set();
+  const keys = ['name', 'why', 'source', 'owner'];
+  for (const [i, brand] of brands.entries()) {
+    const itemFail = (code, detail) => fail(code, `brand ${i + 1}: ${detail}`);
+    if (!brand || typeof brand !== 'object' || Array.isArray(brand)
+      || Object.keys(brand).length !== keys.length
+      || keys.some((k) => typeof brand[k] !== 'string' || !brand[k].trim())) {
+      itemFail('VB_KEYS', 'expected exactly name, why, source, owner, each a non-empty string');
+      continue;
+    }
+    const { name, why, source, owner } = brand;
+    const normalized = name.trim().toLowerCase();
+    if (seen.has(normalized)) itemFail('VB_DUP', `duplicate name: ${name}`);
+    seen.add(normalized);
+    if (name.length > 40) itemFail('VB_NAME_LONG', `name exceeds 40 characters: ${name}`);
+    if (words(why) > 20 || !why.trim().endsWith('.') || /[?\r\n]/.test(why)) {
+      itemFail('VB_WHY_SHAPE', 'why must end in a period, have at most 20 words, and no question or newline');
+    }
+    lintBrandVoice(why, itemFail);
+    const otherNames = nameables(why).filter((n) => !normalized.includes(n.toLowerCase())
+      && !CERTIFIER_NAMES.some((c) => c.toLowerCase() === n.toLowerCase()));
+    if (otherNames.length) itemFail('VB_OTHER_NAME', `other names: ${otherNames.join(', ')}`);
+    if ([...vbTokens(why)].filter((t) => rung.has(t)).length < 2) {
+      itemFail('VB_RUNG', 'why must share at least two distinct content tokens with the entry rungs');
+    }
+    if (!/^https:\/\//.test(source)) itemFail('VB_SOURCE', 'source must start with https://');
+    if ([name, owner, why].some((s) => VB_BLOCKED.test(s))) {
+      itemFail('VB_OWNER_BLOCKED', 'name, owner or why names a blocked conglomerate');
+    }
+  }
+  return out;
+}
+
+/** Lint the shared, positive-only note accompanying vetted brands. */
+export function lintVettedBrandsNote(text = VETTED_BRANDS_NOTE) {
+  const out = [];
+  const fail = (code, detail) => out.push({ code, detail });
+  const line = String(text ?? '');
+  if (!line.trim() || words(line) > 30 || !line.trim().endsWith('.') || /[?\r\n]/.test(line)) {
+    fail('VB_NOTE_SHAPE', 'note must be non-empty, end in a period, have at most 30 words, and no question or newline');
+  }
+  lintBrandVoice(line, fail);
+  if (VB_BLOCKED.test(line)) fail('VB_OWNER_BLOCKED', 'note names a blocked conglomerate');
+  return out;
+}
 
 /** Lint the KTIGHT fields of one question entry. Empty is the passing state. */
 export function lintPickSteps(entry) {

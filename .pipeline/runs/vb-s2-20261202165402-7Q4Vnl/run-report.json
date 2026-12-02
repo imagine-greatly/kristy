@@ -1,0 +1,122 @@
+{
+  "kind": "build",
+  "runId": "vb-s2-20261202165402-7Q4Vnl",
+  "piece_id": "/Users/m1/kristy:vb-s2",
+  "attempt": 2,
+  "spec": "/Users/m1/kristy/.pipeline/specs/vb-s2.md",
+  "tier": "T1",
+  "ui": false,
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "status": "GREEN",
+  "model_requested": "gpt-6.1-sol",
+  "model_observed": "unobserved",
+  "model_mismatch": false,
+  "violations": [],
+  "usage": {
+    "input": 431933,
+    "cached": 378496,
+    "output": 4036,
+    "reasoning": 219
+  },
+  "over_ceiling": false,
+  "ms": 464702,
+  "wait_ms": 299990,
+  "codexVersion": "codex-cli 0.159.1",
+  "project": "kristy",
+  "project_type": "unknown",
+  "vendor": "codex",
+  "route_id": "codex:gpt-6.1-sol:medium",
+  "rate_limits": null,
+  "models": null,
+  "first_try_green": true,
+  "fix_rounds": 0,
+  "green": true,
+  "stale_skills": [
+    "claude-api",
+    "supabase",
+    "supabase-postgres-best-practices",
+    "vercel-react-best-practices"
+  ],
+  "acceptance": 1,
+  "started_at": "2026-12-02T15:54:02.828Z",
+  "builder_started": true,
+  "attempts": [
+    {
+      "execution_id": "32510144-21a5-46a7-894f-56f7f54c0c31:vb-s2-20261202165402-7Q4Vnl:0",
+      "round": 0,
+      "model": "gpt-6.1-sol",
+      "vendor": "codex",
+      "events_path": "/Users/m1/kristy/.pipeline/runs/vb-s2-20261202165402-7Q4Vnl/events-0.jsonl",
+      "usage": {
+        "input": 431933,
+        "cached": 378496,
+        "output": 4036,
+        "reasoning": 219
+      },
+      "tokens": 435969,
+      "mem_free_mb": 240,
+      "code": 0,
+      "timed_out": false,
+      "events": {
+        "sessionId": "01a2377b-1970-7632-b8d9-71f585749dec",
+        "usage": {
+          "input": 431933,
+          "cached": 378496,
+          "output": 4036,
+          "reasoning": 219
+        },
+        "finalMessage": "{\"status\":\"done\",\"files_changed\":[\"server/lib/counterCardLint.js\",\"server/scripts/lookfor/addCard.mjs\"],\"criteria\":[{\"id\":\"C1\",\"met\":true,\"evidence\":\"Valid fixtures, empty states and Perdue Farms pass.\"},{\"id\":\"C2\",\"met\":true,\"evidence\":\"All single-defect acceptance fixtures yield exactly the expected code.\"},{\"id\":\"C3\",\"met\":true,\"evidence\":\"Absence facts pass; comparisons and blocked owners fail.\"},{\"id\":\"C4\",\"met\":true,\"evidence\":\"Frozen name arrays exported; vetted_brands forbidden on picks. Supplemental boundary checks pass. Assumptions: Unicode-aware word boundaries correctly match Nestlé.\"},{\"id\":\"C5\",\"met\":true,\"evidence\":\"Shipped note passes; defective notes produce expected findings.\"},{\"id\":\"C6\",\"met\":true,\"evidence\":\"Corpus acceptance passes; contradictions and REPEATED_CLAIM_FIELDS unchanged.\"},{\"id\":\"C7\",\"met\":true,\"evidence\":\"addCard accepts vetted_brands and spreads lintVettedBrands(e).\"},{\"id\":\"C8\",\"met\":true,\"evidence\":\"Targeted tests: 70 pass, 0 fail. Full server suite: 3597 pass, 0 fail, 0 skipped. git diff --check passes. NOTES: acceptance file is present; verification ran on Node v26.7.0. Git inspection completed despite initial cache warnings. READY.\"}],\"questions\":[],\"kind\":null}",
+        "commands": [
+          "/bin/zsh -lc 'pwd; rg --files -g AGENTS.md -g report.schema.json -g vb-2.test.js; cat /Users/m1/.agents/skills/pb-forge/SKILL.md'",
+          "/bin/zsh -lc \"cat server/test/acceptance/vb-2.test.js; sed -n '1,35p;200,230p;375,410p;825,890p;1620,1715p' server/lib/counterCardLint.js; cat server/scripts/lookfor/addCard.mjs; cat server/package.json\"",
+          "/bin/zsh -lc \"git status --short; rg -n 'VETTED_BRANDS_NOTE|nameables|hasFirstPerson' server/lib/counterCards.js server/lib/counterCardLint.js; sed -n '510,555p' server/lib/counterCardLint.test.js; node --version\"",
+          "/bin/zsh -lc \"rg -an 'counterCards.js|VETTED_BRANDS_NOTE' server/lib/counterCardLint.js server/lib/counterCards.js; cat server/lib/testGuards.js; sed -n '1940,1985p' server/lib/counterCardLint.js; cat package.json\"",
+          "/bin/zsh -lc 'node --test server/test/acceptance/vb-2.test.js server/lib/counterCardLint.test.js'",
+          "/bin/zsh -lc 'git diff --check; git diff --stat; git diff -- server/lib/counterCardLint.js server/scripts/lookfor/addCard.mjs'",
+          "/bin/zsh -lc \"node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { lintVettedBrands, lintVettedBrandsNote, CERTIFIER_NAMES, CONGLOMERATE_OWNED } from './server/lib/counterCardLint.js';\nassert.ok(Object.isFrozen(CERTIFIER_NAMES));\nassert.ok(Object.isFrozen(CONGLOMERATE_OWNED));\nfor (const name of CONGLOMERATE_OWNED) {\n  assert.ok(lintVettedBrandsNote(\"'`Owned by ${name.toUpperCase()}.`).some(f => f.code === '\"'VB_OWNER_BLOCKED'), name);\n  assert.ok(\"'!lintVettedBrandsNote(`Owned by X${name}X.`).some(f => f.code === '\"'VB_OWNER_BLOCKED'), name);\n}\nconst item = { name: 'Meadow Farm', why: 'Raised on pasture and grass.', source: 'https://example.org', owner: 'Family owned.' };\nconst e = { decision: 'Raised on pasture and grass.', vetted_brands: [item, {...item, name: 'Oak Farm'}, {...item, name: 'Creek Farm'}] };\nfor (const malformed of [null, 1, [], {}, {...item, why: 3}, {...item, source: ''}]) {\n  assert.deepEqual(lintVettedBrands({...e, vetted_brands: [malformed, ...e.vetted_brands.slice(1)]}).map(f => f.code), ['VB_KEYS']);\n}\nconst findings = lintVettedBrands({...e, vetted_brands: [{...item, why: 'Raised on pasture, neighbour colour, with Blue Ridge and Green Meadow.', owner: 'Tyson and PepsiCo'}, ...e.vetted_brands.slice(1)]});\nassert.equal(findings.filter(f => f.code === 'COPY_BRITISH').length, 1);\nassert.equal(findings.filter(f => f.code === 'VB_OTHER_NAME').length, 1);\nassert.equal(findings.filter(f => f.code === 'VB_OWNER_BLOCKED').length, 1);\nconsole.log('Supplemental checks passed: frozen exports, all blocked names and boundaries, malformed items, and finding deduplication.');\nJS\"",
+          "/bin/zsh -lc 'tail -n 12 /private/tmp/vb-s2-server-tests.log'",
+          "/bin/zsh -lc 'npm test > /private/tmp/vb-s2-server-tests.log 2>&1'",
+          "/bin/zsh -lc 'tail -n 10 /private/tmp/vb-s2-server-tests.log; git diff --check'"
+        ],
+        "errors": [],
+        "unknownTypes": [
+          "item.started"
+        ],
+        "skipped": 0,
+        "rateLimits": null,
+        "models": []
+      }
+    }
+  ],
+  "tokens": 435969,
+  "repo": "/Users/m1/kristy",
+  "class": null,
+  "pre_existing_changed": [],
+  "baseline": {
+    "ms": 441,
+    "key": "a61bc7306335989241658905bfe684d805b1679c8a3f86faa68834de19adf7dc",
+    "cached": false
+  },
+  "report_path": "/Users/m1/kristy/.pipeline/runs/vb-s2-20261202165402-7Q4Vnl/run-report.json",
+  "execution_id": "32510144-21a5-46a7-894f-56f7f54c0c31:vb-s2-20261202165402-7Q4Vnl:0",
+  "mem_free_mb": 240,
+  "host_verify_runs": [],
+  "verify_runs": [
+    {
+      "name": "verify",
+      "code": 0,
+      "ms": 34365,
+      "tail": "ok 3593 - section rules: sources exist in the KB\n  ---\n  duration_ms: 0.268166\n  type: 'test'\n  ...\n# Subtest: section rules: voice and claim bans\nok 3594 - section rules: voice and claim bans\n  ---\n  duration_ms: 1.257666\n  type: 'test'\n  ...\n# Subtest: section rules: beyond lines name a source past the store, in voice\nok 3595 - section rules: beyond lines name a source past the store, in voice\n  ---\n  duration_ms: 0.556792\n  type: 'test'\n  ...\n# [kristy] ANTHROPIC_API_KEY is not set — AI calls will fail.\n# [kristy] SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set — database calls will fail.\n# Subtest: universe mode: known-covered row covered, garbage row uncovered, carried apart\nok 3596 - universe mode: known-covered row covered, garbage row uncovered, carried apart\n  ---\n  duration_ms: 170.68375\n  type: 'test'\n  ...\n# Subtest: CARRIED_HINTS lists brand rows and is wired into suspect()\nok 3597 - CARRIED_HINTS lists brand rows and is wired into suspect()\n  ---\n  duration_ms: 0.408542\n  type: 'test'\n  ...\n1..3597\n# tests 3597\n# suites 0\n# pass 3597\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33722.416875",
+      "failures": [],
+      "raw_path": "/Users/m1/kristy/.pipeline/runs/vb-s2-20261202165402-7Q4Vnl/verify-0/gate-0.txt",
+      "timedOut": false,
+      "trustworthy": true,
+      "round": 0,
+      "pre_existing": [],
+      "regressions": []
+    }
+  ],
+  "completed_at": "2026-12-02T16:01:47.530Z",
+  "readiness": "READY"
+}
