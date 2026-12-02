@@ -129,6 +129,7 @@ test('EVERY key cardToRow emits is a declared column of counter_cards', () => {
     kristy_take: '',
     labels_decoded: [],
     sources: [],
+    vetted_brands: [],
     aliases: ['probe'],
     source: 'generated',
     query_seed: 'probe',

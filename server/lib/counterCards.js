@@ -31,6 +31,7 @@ import doLines from './doLines.json' with { type: 'json' };
 import { PERIMETER_SECTIONS, questionEntries, isQuestionEntry } from './perimeter.js';
 
 export const TABLE = 'counter_cards';
+export const VETTED_BRANDS_NOTE = 'These are examples, not the only list. A local brand you know and trust counts too, if it meets the same rungs as this card.';
 
 /* ═══════════════════════════ Section ═══════════════════════════ */
 
@@ -458,6 +459,7 @@ export function projectEntry(entry, { doLine = '' } = {}) {
     // the plain science behind the verdict. [] / null when the entry has not authored them.
     pick_steps: Array.isArray(entry.pick_steps) ? entry.pick_steps : [],
     science: String(entry.science || '').trim() || null,
+    vetted_brands: Array.isArray(entry.vetted_brands) ? entry.vetted_brands : [],
 
     // ── expanded ──
     why,
@@ -522,6 +524,10 @@ export function contentUnits(entry) {
   for (const w of entry.watch_out || []) push('watch_out', w);
   for (const l of entry.labels_decoded || []) push('labels_decoded', `${l.term} ${l.meaning}`);
   for (const s of entry.sources || []) push('sources', s);
+  for (const b of Array.isArray(entry.vetted_brands) ? entry.vetted_brands : []) {
+    push('vetted_brands', b.name);
+    push('vetted_brands', b.why);
+  }
   if (entry.cart_pick) push('cart_pick', entry.cart_pick);
   return out;
 }
@@ -546,6 +552,7 @@ export function coverage(entry, card) {
       ...(card.watch_out || []),
       ...(card.labels_decoded || []).map((l) => `${l.term} ${l.meaning}`),
       ...(card.sources || []),
+      ...(card.vetted_brands || []).flatMap((b) => [b.name, b.why]),
     ].join('   ')
   );
   const units = contentUnits(entry);
@@ -676,7 +683,7 @@ const CARD_COLUMNS =
   'slug, section, topic, kind, eyebrow, headline, do_line, tier, cta_item, instead, pick_steps, science, why, ' +
   'look_for, watch_out, tier_note, detail, kristy_take, labels_decoded, sources, aliases, source, use_count, ' +
   // Keep the essentials shelf and its authored order on every read path.
-  'essential, essential_rank, family, delta';
+  'essential, essential_rank, family, delta, vetted_brands';
 
 // A real select, never a head:true count — PostgREST answers 204 / null / no error for a
 // table that does not exist, which reads as "present, empty" and would render the counter
@@ -684,10 +691,17 @@ const CARD_COLUMNS =
 async function selectCards(client, apply) {
   if (!client) return null;
   try {
-    let { data, error } = await apply(client.from(TABLE).select(CARD_COLUMNS));
+    let columns = CARD_COLUMNS;
+    let { data, error } = await apply(client.from(TABLE).select(columns));
+    // vetted_brands ships in additive SQL; keep older deployments readable.
+    if (error && /\bvetted_brands\b/.test(error.message || '')) {
+      columns = columns.replace(', vetted_brands', '');
+      ({ data, error } = await apply(client.from(TABLE).select(columns)));
+    }
     // family/delta ship in additive SQL; until it is applied, read the legacy columns.
     if (error && /\b(family|delta)\b/.test(error.message || '')) {
-      ({ data, error } = await apply(client.from(TABLE).select(CARD_COLUMNS.replace(', family, delta', ''))));
+      columns = columns.replace(', family, delta', '');
+      ({ data, error } = await apply(client.from(TABLE).select(columns)));
     }
     if (error) return null;
     return (data || []).map(rowToCard);

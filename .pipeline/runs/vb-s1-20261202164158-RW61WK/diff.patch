@@ -1,0 +1,361 @@
+diff --git a/docs/sources/brands/pantry-granola.md b/docs/sources/brands/pantry-granola.md
+new file mode 100644
+index 0000000..83f62fd
+--- /dev/null
++++ b/docs/sources/brands/pantry-granola.md
+@@ -0,0 +1,160 @@
++# Pantry brand verification (granola, cereal, oats, bread, nut butter, olive oil, honey, broth, spices), fetched 2026-12-02
++
++Scope: positives only, no price. Rungs come from the cards in `server/kristy_perimeter_kb.json` (read only): breakfast_cereal, oats_steelcut_rolled_instant, sourdough, sprouted_grain_bread, nut_butter_ingredients, olive_oil_grades, honey_adulteration, broth, whole_spices.
++Method: pages opened this run with mcp__exa__web_fetch_exa / web_search_exa / WebFetch on 2026-12-02; USDA Organic Integrity Database searched with cached Playwright headless Chromium (its filter lags one query, so only records marked "DB" were actually seen). Three parallel research passes wrote the sections below; the admin did not re-open every URL, so the critic should re-open citations. Anything not fetched this run is marked UNVERIFIED.
++
++Known gaps, stated first:
++1. Snack bars (snack_bars) not researched. Seasoning blends not researched; spices are whole-spice only.
++2. Many granola and honey brands are micro brands whose organic claim is brand-page only (no Integrity DB record seen). Those rows say so.
++3. The Non-GMO Project registry was not opened for nut butters; Non-GMO claims are brand or retailer pages only.
++4. Brand-page-only ingredient panels: One Degree granola and oats panels came from distributor or retailer listings, not the brand page.
++
++## KEEP counts (from the three passes; see sections for caveats)
++
++| category | KEEP | thin? |
++|---|---|---|
++| granola and cereal | 3 (One Degree, Really Good Granola, Sol Babe; the last two organic by brand page only) | at floor |
++| oats | 3 (One Degree sprouted, Bob's Red Mill Organic Old Fashioned, Great River Milling) | at floor; only One Degree is sprouted |
++| sourdough | 2 (Manna Organics Whole Rye; Bread Alone, regional) | thin |
++| sprouted / sandwich bread | 3 (Manna Sprouted Whole Rye, Manna Sprouted Multigrain, Organic Bread of Heaven Sprouted Whole Wheat Sourdough) | at floor |
++| nut butter | 2 (CB's Nuts; Once Again, plain peanut lines only) | thin |
++| olive oil | 2 (Oliva Dorado, Klio) | thin |
++| honey | 3 (Wai Meli, Killer Bees, Dunsmore) but only Wai Meli has organic proof; Dunsmore sold out | thin |
++| broth | 1 national (Bonafide beef) + Reber Rock regional | thin |
++| whole spices | 2 (Mountain Rose Herbs, Red Ape, ownership aggregator-only) + Simply Organic/Frontier "co-op, Devon decides" | thin |
++
++## Section A: granola, cereal, oats
++
++All sources below were fetched this run (2026-12-02). Snack bars: not reached (budget). Nova Granola, LUME: not checked.
++USDA Organic Integrity DB note: the Playwright script crashed on its last query, and its filter lags one query, so only the records marked "DB" were seen.
++
++## breakfast_cereal: granola (rung: sprouted or soaked-grain organic granola)
++
++| brand | owner (source URL) | full ingredients (product URL) | certifier proof (URL) | fits rung | verdict |
++|---|---|---|---|---|---|
++| One Degree Organic Foods, Sprouted Classic Granola | Smith family via Vibrant Health Products / Silver Hills Bakery, family-owned (https://silverhills.com/about-new/, per brief; founder Stan Smith named on https://www.raleys.com/product/80062988/farmers-we-know-gluten-free-sprouted-rolled-oats) | "Organic sprouted gluten-free oats, organic unrefined raw cane sugar, organic coconut oil, organic sprouted gluten-free oat flour, organic date syrup, unrefined salt, tocopherols (vitamin e)." Verbatim from distributor listing https://islavista.provisions.coop/products/one-degree-organic-foods-sprouted-classic-granola-66091-4kvqxr . The brand page https://onedegreeorganics.com/products/sprouted-classic-granola-2/ lists the same sourced ingredients (oats, oat flour, cane sugar, date syrup, coconut oil, tocopherols, sea salt) with no printed panel. | USDA-NOP QAI operation "Vibrant Health Products Inc. DBA Silver Hills Bakery" in the Integrity DB (seen earlier this session per brief); BioChecked non-glyphosate at https://onedegreeorganics.com/testing-transparency/ | Sprouted, organic, no seed oil (coconut oil). Sweetener is unrefined raw cane sugar plus date syrup, so a lower rung than honey/maple/date-only. Note: the non-sprouted Classic uses sunflower oil (https://www.fooducate.com/product/One-Degree-Organic-Foods-Classic-Granola/6910E0CB-1FFC-B0DE-4B5D-A1D2E8118048); point to Sprouted Classic only. | KEEP (ingredient panel from distributor, not brand page; sugar flagged) |
++| Really Good Granola (Coco-Date; Pecan-Ginge) | Founder-run small brand, Kaitlyn, Founder + CEO (https://www.reallygoodgranola.com/our-story) | Coco-Date: "Gluten-free oats*, walnuts*, maple syrup*, pumpkin seeds*, coconut flakes*, dates*, sunflower seeds*, coconut oil*, olive oil*, vanilla*, salt, cinnamon* *Organic" (https://www.reallygoodgranola.com/shop/p/beni-shoga-t9mp8). Pecan-Ginge adds candied ginger (not marked organic): https://www.reallygoodgranola.com/shop/p/do-chua-g7akf | Brand page only: "Always organic" (https://www.reallygoodgranola.com/). DB: no operation found under that name. | Organic, no seed oil, maple syrup (lower rung, no refined sugar). Oats not sprouted (seeds are). Roasted to order, ships nationwide per shop pages. | KEEP, flagged "organic: brand page only"; Coco-Date preferred (Pecan-Ginge candied ginger unmarked organic) |
++| Sol Babe, Maple Pecan Sprouted Oat Granola | Founder-run small business, Sonya (https://solbabefoods.com/) | "Sprouted Oats, Sprouted Pumpkin Seeds, Pecans, Hemp Seeds, Maple Syrup, Avocado Oil, Vanilla, Ceylon Cinnamon, Baja Gold Sea Salt" (https://solbabefoods.com/products/sol-babe-sprouted-oat-granola-organic-gluten-free-vegan) | Brand page only: "Organic" clean-label promise (same URL). DB: no operation found. | Sprouted oats and seeds, organic claim, maple (lower rung), avocado oil, no refined sugar. Sold at farmers markets and online; shop was on a short break, back Dec 8 (https://solbabefoods.com/pages/about). | KEEP, flagged "organic: brand page only"; sells online, small batch |
++| Happy Mama Granola | Founder Diane Peterson, Franklin TN (https://happymamagranola.com/our-story) | NOT SEEN: only the claim "organic sprouted oats, grass-fed beef tallow, raw honey, organic sucanat" (https://happymamagranola.com/) | Brand page only | Sprouted, no seed oil, but tallow base and sucanat. Made in an uninspected home kitchen under Tennessee Cottage Food Law (https://happymamagranola.com/product-disclaimer). | UNVERIFIED (no full list; cottage-food kitchen) |
++| Grown Goodies, All Day Granola | Husband-and-wife small company, Spirit Lake ID (https://www.growngoodies.com/pages/about-us) | "GLYPHOSATE FREE ORGANIC GLUTEN FREE OATS, SULFITE FREE COCONUT, ORGANIC AGAVE, MAPLE SYRUP, AVOCADO OIL, GRASSFED BEEF COLLAGEN GELATIN, PSYLLIUM HUSK, CEYLON CINNAMON, SEA SALT, VANILLA EXTRACT" (Faire listing https://www.faire.com/product/p_zbabbbr6ve) | The brand states the finished granola is not certified organic (https://www.growngoodies.com/pages/faq-grown-goodies) | Fails the organic criterion for the finished product | DROP |
++| Dr. Cowan's Garden granola | n/a | No granola product page found on https://www.drcowansgarden.com/ (powders, oils, pantry only) | n/a | n/a | UNVERIFIED (no granola found) |
++| Nova Granola, LUME | not checked | not checked | not checked | n/a | UNVERIFIED (not reached) |
++
++## oats_steelcut_rolled_instant: plain oats (rung: plain oats, sprouted if sold, nothing added)
++
++| brand | owner (source URL) | full ingredients (product URL) | certifier proof (URL) | fits rung | verdict |
++|---|---|---|---|---|---|
++| One Degree Organic Sprouted Rolled Oats (also steel cut and quick) | Smith family, family-owned (see above) | "Sprouted organic gluten-free rolled oats." (https://www.pureformulas.com/product/organic-sprouted-rolled-oats-by-one-degree-organic-foods/1000070275); "Sprouted organic gluten-free oats." (https://www.wholefoodsmarket.com/grocery/product/one-degree-organic-foods-one-degree-organics-sprouted-rolled-oats-24oz-glyphosate-free-usda-organic-gluten-free-non-gmo-vegan-kosher-oatmeal-overnight-oats-b07c31tv8q). Brand page https://onedegreeorganics.com/products/organic-sprouted-rolled-oats-us/ shows one sourced ingredient, oats, with no printed text. | Vibrant Health / Silver Hills QAI record (see above); glyphosate testing https://onedegreeorganics.com/testing-transparency/ | Sprouted, single ingredient | KEEP (ingredient text from retailers, not brand page) |
++| Bob's Red Mill Organic Old Fashioned Rolled Oats | 100% employee-owned (ESOP) since 2020, founder Bob Moore (https://www.bobsredmill.com/employee-owned). Employee-owned, not a conglomerate. | "Organic Whole Grain Oats." (https://www.bobsredmill.com/product/organic-regular-rolled-oats) | USDA-NOP QAI record "Bob's Red Mill Natural Foods, Inc." seen in Integrity DB this run (Milwaukie OR, handling); retailer notes "Certified Organic by QAI" (https://www.shoprite.com/product/bobs-red-mill-organic-old-fashioned-rolled-oats-16-oz-00039978039521) | Plain, not sprouted | KEEP (note employee-owned) |
++| Great River Milling Organic Rolled / Steel Cut / Quick Oats | Family-owned mill, Fountain City WI, since 1975 (https://greatrivermilling.com/pages/about-us) | Quick Cooking page: "Ingredients: Organic Oats" (https://greatrivermilling.com/products/organic-quick-cooking-rolled-oats); the old-fashioned page https://www.greatrivermilling.com/products/organic-old-fashioned-rolled-oats/ printed no ingredient line | Certifier "QAI International" per supplier data sheet (https://www.knowde.com/stores/great-river-organic-milling/products/great-river-organic-milling-organic-old-fashioned-rolled-oats); DB record not found (lookup unreliable) | Plain, not sprouted; steel cut available | KEEP, flagged "organic proof: supplier data sheet naming QAI, not the DB" |
++
++## Gaps
++- Granola: 3 KEEP (One Degree, Really Good, Sol Babe); two of them organic by brand page only. No sprouted granola found with a DB-verified small-brand record besides One Degree.
++- Oats: 3 KEEP. Sprouted plain oats found from One Degree only.
++- Snack bars not done.
++
++## Section B: bread and nut butter
++
++Method notes: ownership/ingredient URLs below were fetched this run. USDA Organic Integrity DB queried via Playwright (usda2.mjs, one-query-lag read): record text quoted briefly. "Brand-page-only" = certifier claim seen only on the brand's own page or a retailer/New Hope listing, no registry record fetched. Non-GMO Project registry itself was NOT fetched (finder page is JS; only reached the landing page https://www.nongmoproject.org/find-non-gmo/), so every Non-GMO claim is brand-page-only.
++
++## SOURDOUGH (rung: whole-grain, flour/water/salt/starter, no yeast, no added vinegar)
++
++| brand | owner (source URL) | full ingredients (product URL) | certifier proof (URL) | fits rung | verdict |
++|---|---|---|---|---|---|
++| Manna Organics, Sourdough Bavarian Whole Rye (Lisle IL) | Markus and Shanti Schramm, family owned, bought the bakery division from Nature's Path in 2008 (https://www.choosedupage.com/news/lisles-manna-kitchen-pioneers-plant-based-dining-in-the-western-suburbs/ ; https://www.discoverdupage.com/blog/post/from-germany-to-lisle-il/) | "Organic whole rye flour, filtered water, sea salt, organic caraway seeds, organic fennel seeds, organic coriander seeds." Page says yeast-free, no vinegar, no additives (https://mannaorganicbakery.com/product/sourdough-bavarian-whole-rye/) | USDA Organic Integrity DB: "Manna Organics, LLC [QAI] Certified, Lisle Illinois", handling list names Bavarian Style Sourdough Whole Rye Bread (queried "Manna Organics" at https://organic.ams.usda.gov/integrity/) | Yes: 100% whole grain, no yeast, no vinegar. Note: caraway/fennel/coriander seeds; ships frozen, lower 48 via UPS (https://mannaorganicbakery.com/faq/) | KEEP |
++| Bread Alone, Whole Wheat Sourdough / Miche (Lake Katrine NY) | Founded by Daniel and Sharon Leader, run by son Nels Leader (CEO), part-owned by employees through an ESOP as of 2026 (https://www.breadalone.com/story ; https://www.breadalone.com/blog/construction-commence-our-sourdough-bakery-expansion ; https://www.esd.ny.gov/esd-media-center/press-releases/esd-announces-bread-alone-bakery-expansion-lake-katrine-52-jobs) | Whole Wheat Sourdough: "Filtered water, organic whole wheat flour, organic wheat flour, organic whole dark rye flour, salt." (https://www.breadalone.com/wholewheatsourdough). Miche: "Organic whole wheat flour, water, organic spelt flour, organic wheat flour, organic rye flour, salt." (https://www.breadalone.com/miche) | USDA Organic Integrity DB: "Bread Alone, Inc. [NOFA-NY] Certified, Lake Katrine NY, HANDLING Bread" (queried "Bread Alone") | Yes: 100% sourdough (no other leavener, https://www.breadalone.com/faqs), no vinegar. Miche is mostly whole grain, whole-wheat sourdough also has some white-wheat flour. REGIONAL: FAQ says no direct shipping; sold in Northeast groceries, some Whole Foods, partner delivery | KEEP, flag regional (Northeast/Hudson Valley) |
++| Organic Bread of Heaven (Gary IN) | Bruno family, "family owned and operated" (https://ovenfreshdelivery.com/our-family/); LLC is Brunos Breads, LLC | Sprouted sourdoughs list organic apple cider vinegar: e.g. "Organic Sprouted Wheat Flour, Organic Sourdough Culture, Organic Apple Cider Vinegar, Water, Sea Salt" (https://ovenfreshdelivery.com/collections/all-products/products/100-sprouted-sourdough/). Whole-wheat sandwich loaf has yeast, coconut oil, cane juice, vinegar (https://ovenfreshdelivery.com/collections/all-products/products/100-stoneground-whole-wheat-bread/) | USDA record "Brunos Breads, LLC dba Organic Bread of Heaven [CCOF]" (queried "Bread of Heaven"); https://ccof.org/directory-member/brunos-breads-llc-dba-organic-bread-of-heaven/ | No for sourdough rung (added apple cider vinegar). See sprouted section | DROP for sourdough |
++| Sweetwater Baking Family (Mountain Brown, sourdough whole wheat) | Alison Leigh Upala Rasza, family bakery since 2004 (https://sweetwatergranola.com/); no registry ownership source | "Organic stone-ground whole wheat flour, water, organic whole wheat sourdough starter, sea salt." (https://sweetwatergranola.com/product/mountain-brown-bread/) | USDA DB query "Sweetwater"/"Sweetwater Baking" returned no matching bakery record; brand page says organic only | Perfect ingredient fit; but no cert proof and no nationwide shipping evidence | UNVERIFIED |
++| Zingerman's Bakehouse, Better than San Francisco Sourdough (Ann Arbor MI) | Independently owned; managing partner Amy Emberling owns 75%, Deli founders 25% (https://www.snackandbakery.com/articles/113353-zingermans-bakehouse-serves-up-33-years-of-artisan-baking) ; ships via Mail Order (https://www.zingermanscommunity.com/business-entity/) | "organic wheat flour (organic wheat, malted barley), water, sea salt, organic whole wheat flour (organic hard red spring wheat)" (https://www.zingermansbakehouse.com/products/better-than-san-francisco-sourdough-bread/) | USDA DB: only Zingerman's Delicatessen found; no Bakehouse record ("Zingerman's Bakehouse" query returned none). Organic claim brand-page-only | Mostly white flour, not whole grain; no vinegar, no yeast | UNVERIFIED (not whole grain, no organic proof) |
++| The Midwife and The Baker (CA) | not found | Whole Wheat sourdough: "Organic whole wheat flour, water, natural sourdough starter, sea salt" (https://www.themidwifeandthebaker.com/s/order) | USDA DB query "Midwife": none | Fits ingredients, but local pre-order bakery, no shipping | DROP (not nationwide) |
++| Warm Corner Sourdough (Kirkland WA) | Home bakery, family (https://www.warmcornerbakery.com/about) | "Organic Whole wheat flour, Organic Unbleached flour, filtered water, sourdough starter..., salt." (https://www.warmcornerbakery.com/shop/p/whole-wheat-sourdough-bread) | none fetched | Partly white flour; "most" organic only | UNVERIFIED |
++| Joseph's Organic Bakery (FL) | not found | page says "ancient grain flour, water, sea salt" (https://josephsorganicbakery.com/) but full product page not seen; site carries medical/"food is medicine" claims | none fetched | unclear | DROP |
++| Baker and the Cakemaker (Auburn CA), Colossus | not verified | product ingredient pages not found (https://thebakerandthecakemaker.com/ only says organic flour, 15+ year starter); Colossus not fetched | none | n/a | UNVERIFIED |
++
++## SANDWICH / SPROUTED GRAIN BREAD (rung: organic, no added flour or wheat gluten, glyphosate-conscious)
++
++| brand | owner (source URL) | full ingredients (product URL) | certifier proof (URL) | fits rung | verdict |
++|---|---|---|---|---|---|
++| Manna Organics, Sprouted Whole Rye (Lisle IL) | Schramm family (same sources as above) | "Sprouted organic rye kernels, filtered water." No flour, yeast, salt, oil (https://mannaorganicbakery.com/product/sprouted-whole-rye/) | USDA DB "Manna Organics, LLC [QAI] Certified" (https://organic.ams.usda.gov/integrity/) ; FAQ lists "No added gluten, No Flour, Organic (QAI)" https://mannaorganicbakery.com/faq/ | Yes. Dense, muffin-like, not a sliced sandwich loaf; frozen shipping | KEEP |
++| Manna Organics, Sprouted Multigrain (same) | same | "Sprouted organic wheat kernels, filtered water, organic brown rice, organic barley, organic millet, organic flax seeds, organic rye kernels, organic soy beans, organic rolled oats, organic oat bran, organic cornmeal. (Contains: wheat and soy)" (https://mannaorganicbakery.com/product/sprouted-multigrain/) | same QAI record | Yes (no flour, no added gluten); includes soy | KEEP |
++| Organic Bread of Heaven, 100% Sprouted Whole Wheat Sourdough (Gary IN) | Bruno family (https://ovenfreshdelivery.com/our-family/) | "Organic Sprouted Wheat Flour, Organic Sourdough Culture, Organic Apple Cider Vinegar, Water, Sea Salt" (https://ovenfreshdelivery.com/collections/all-products/products/100-sprouted-sourdough/) | USDA DB: "Brunos Breads, LLC dba Organic Bread of Heaven [CCOF]" Certified, plus https://ccof.org/directory-member/brunos-breads-llc-dba-organic-bread-of-heaven/. Glyphosate-residue-free flour claim is brand-page-only (https://ovenfreshdelivery.com/what-is-the-difference/) | Yes: organic, "we won't add gluten at all", sprouted flour; sprouted rung has no vinegar rule. Ships across US | KEEP (apple cider vinegar listed; fine for this rung) |
++| Columbia County Bread and Granola, Country Wheat (Bloomsburg PA) | Founder Doug Michael died Aug 2023; partner Sue O'Donnell and team continue (https://app.dealroom.co/companies/columbia_county_bread_granola ; https://www.allen-funeralhome.com/obituaries/douglas-michael). Current legal owner not confirmed | "Sprouted wheat (wheat and water), water and a dash of sea salt", no flour, no vital wheat gluten (https://www.columbiacountybread.com/products/country-wheat-loaf) | USDA DB query "Columbia County Bread": No records available. Page claims organic grain, no registry proof | Ingredient fit is excellent, but organic not proven; also page makes "food as medicine" framing | UNVERIFIED |
++| Food For Life Ezekiel 4:9 / 7 Sprouted Grains | not checked | both list "Organic Wheat Gluten" and "Yeast" (https://www.foodforlife.com/product/breads/ezekiel-49-sprouted-whole-grain-bread ; https://www.foodforlife.com/product/breads/7-sprouted-grains-bread) | brand page | No (added wheat gluten) | DROP |
++| Stone House Bread (Sprouted Wheat Sourdough) | not checked | lists unbleached wheat flour, yeast, plant-based enzyme (https://stonehousebread.com/bread/sprouted-wheat/) | none | No | DROP |
++| Alvarado Street, Silver Hills | not fetched | not fetched | none | per Columbia County page, Alvarado St lists vital wheat gluten (not primary source) | UNVERIFIED |
++
++## NUT BUTTER (rung: nuts and salt only; free of sugar, agave, flavorings, hydrogenated oil; Non-GMO Project Verified; prefer organic)
++
++| brand | owner (source URL) | full ingredients (product URL) | certifier proof (URL) | fits rung | verdict |
++|---|---|---|---|---|---|
++| CB's Nuts (Kingston WA) | Clark and Tami Bowen, founders and co-owners, family run (https://www.cbsnuts.com/pages/our-story ; https://www.kitsapdailynews.com/2022/03/10/peanut-of-an-idea-a-good-kind-of-shell-company/ ; https://www.cbsnuts.com/pages/faq) | Brand FAQ: "Besides peanuts, the only optional ingredient is salt. There are absolutely no other ingredients, additives, preservatives, oils, or sugars." Product page titled "1 Ingredient" (https://www.cbsnuts.com/products/cb-s-organic-creamunchy-1-ingredient-peanut-butter-16oz); ingredient line "FRESH ROASTED USA GROWN USDA ORGANIC PEANUTS" seen on https://beacon.newhope.com/product/481a1d8aee4d12dceb63b4b4a38a2505 (brand-supplied listing, not the cbsnuts.com page itself) | USDA DB: "CB's Premium Nuts, Inc. dba CB's Nuts [WSDA] Certified, Poulsbo WA, Butter: Creamunchy Peanut Butter, Good Dog..." (queried "CB's Nuts"). Non-GMO: brand story page and New Hope listing "Certified Non-GMO" (brand-supplied, not registry) | Yes: peanuts, optional salt. Sea Salt Creamunchy 2-ingredient variant is the "nuts and salt" fit. Whole Foods nationwide since 2012; ships direct | KEEP |
++| Once Again Nut Butter (Nunda NY) | 100% employee-owned (ESOP, one vote per employee) (https://www.onceagain.com/pages/people ; https://www.onceagain.com/pages/fifty-years) | Own page: "Organic Peanuts." (unsalted) and "Organic Peanuts and Salt." (salted); chunky and 40 oz variants listed (https://www.onceagain.com/products/once-again-organic-creamy-peanut-butter-no-salt-16-oz). NOTE: some Once Again SKUs carry organic palm fruit oil and sugar (https://monksbread.com/pages/once-again-creamy-peanut-butter), so only the unsweetened/salt-free and salted lines fit | USDA DB: "Once Again Nut Butter [OTCO] Oregon Tilth Certified Organic, Nunda NY, Almond Butter..." (queried "Once Again Nut Butter"); Non-GMO listed on brand collection https://www.onceagain.com/collections/certifications_non-gmo-verified (brand-page-only) | Yes for peanut-only and peanut+salt lines | KEEP |
++| Artisana Organics (Oakland CA) | Premier Organics, Inc., private company (https://changestartswithher.org/report-cards/food/artisana-organics ; privacy policy via search listing https://artisanaorganics.com/privacy-policy/). Individual owners/mission not documented in any source fetched; a profile page calls it founder operated, low-quality source (https://akta.pro/company-profiles/000i8ma/artisana-foods) | Brand's own product page fetch failed (CRAWL error). Ingredient lines seen only on retailers: "Raw Organic Almonds" (https://www.wholefoodsmarket.com/grocery/product/artisana-artisana-organics-raw-almond-butter-14oz-usda-organic-no-sugar-added-no-palm-oil-vegan-paleo-and-keto-friendly-non-gmo-b014q32yws) | USDA DB: "Premier Organics [QAI] Certified, Oakland CA, Almond Butter, Raw..." (queried "Premier Organics"); Non-GMO per retailer listing (https://www.iherb.com/pr/artisana-organics-raw-almond-butter-14-oz-397-g/64977), brand-page-only | Ingredient fit yes (nuts only) | UNVERIFIED (no ownership statement, no brand-page ingredient list) |
++| Georgia Grinders (GA) | not found | not fetched (brand site product pages 404 via fetcher; https://www.georgiagrinders.com lists almond, cashew, peanut butters) | USDA DB query: No records available. No Non-GMO or organic proof seen | unknown | UNVERIFIED |
++| Manna Organics nut butters | Schramm family (above) | not fetched | QAI record lists Cashew Butter | n/a | UNVERIFIED (not checked beyond registry) |
++| MANU, Spread The Love Naked | not checked | not checked | none | n/a | UNVERIFIED (budget ran out) |
++
++## Summary
++- Sourdough: KEEP Manna Whole Rye (nationwide), Bread Alone (REGIONAL, Northeast, no shipping). GAP: only 2. Best pending: Sweetwater Mountain Brown (perfect list; need cert + shipping proof).
++- Sprouted/sandwich: KEEP Manna Sprouted Whole Rye + Multigrain, Organic Bread of Heaven 100% Sprouted Whole Wheat Sourdough. Columbia County is great on ingredients but no organic record and ownership unclear.
++- Nut butter: KEEP CB's Nuts, Once Again (peanut-only/salted lines). Artisana, Georgia Grinders UNVERIFIED. GAP: need a third and fourth KEEP (check Manna nut butter page, MANU, Spread The Love Naked, Georgia Grinders ownership/cert).
++- Non-GMO Project registry listings were not fetched anywhere; all Non-GMO claims are brand-page or retailer-listing only.
++
++## Section C: olive oil, honey, broth, whole spices
++
++Method note: ownership and product text from pages fetched this run via exa; USDA Organic Integrity DB (organic.ams.usda.gov/integrity) queried via Playwright script (lag handled). "Brand-page-only" = organic claim made on brand site but no Integrity DB record found under the names I tried (legal name may differ, or certified through an importer/EU body). Prices omitted on purpose. Rows with no fetched source say UNVERIFIED.
++
++Ownership evidence marked (agg) comes from a data-aggregator page (akta.pro / exa.ai profile / PitchBook), weaker than a brand or news page.
++
++## OLIVE OIL (rung: EVOO, recent harvest date, one country, dark bottle)
++
++| brand | owner (source URL) | full ingredients/product text (product URL) | certifier proof (URL) | fits rung | verdict |
++|---|---|---|---|---|---|
++| Oliva Dorado | Small family-owned organic farm near Zaragoza, Spain; brand run by a founder who "works directly with the family" (https://www.olivadorado.com/). Importer entity Oliva Dorado LLC, Deerfield IL (IOD). No parent/PE found. Ownership rests on brand page only. | "100% Organic Extra Virgin Olive Oil. That's it." 100% Arbequina, single estate, early harvest, cold-pressed within hours, 100% UV-protected dark glass, "currently shipping from our 2025-2026 harvest, harvested in October 2025", ships US only, lab reports for every harvest (https://www.olivadorado.com/) | USDA Organic Integrity DB: "Oliva Dorado LLC [QAI] Certified, Deerfield IL, HANDLING: Balsamic Vinegar of Modena IGP, Extra Virgin Olive Oil" (organic.ams.usda.gov/integrity, queried this run) | Yes: harvest month stated, one country, dark glass, organic | KEEP (flag: ownership brand-page-only; brand has heavy marketing, 30,000 bottles claim) |
++| Klio (Kliotea) | Small family operation in Kalamata, "a father and three daughters" produce it exclusively for Klio (https://kliotea.com/products/organic-greek-extra-virgin-olive-oil). Seller entity KLIO TEA LLC, Fairfax VA (IOD). No parent found. | "Klio Organic Extra Virgin Olive Oil Extra-Virgin Cold-Pressed High Polyphenol (658 mg/kg) Low Acidity (3.2%) Certified PDO - Kalamata, Greece Certified Organic - EU & USDA ... cold-pressed from 100% Koroneiki olives on the day of harvest ... dark glass bottle ... Harvest and Pressing: Mid-November 2025, Best Before: March 2028" (https://kliotea.com/products/organic-greek-extra-virgin-olive-oil) | IOD: "KLIO TEA LLC. [ECO] Ecocert Certified, Fairfax VA, HANDLING: ... Olive Oil, Olives" (queried this run). PDO by Agrocert per brand page (brand-page-only). | Yes: harvest date, one country (Greece), dark glass, organic | KEEP (note: page says "Acidity (3.2%)" and "0.32%" in the same text; do not quote acidity) |
++| Dell'Orto | "Our family estate in Campania", single estate (https://dellortooil.com/products/organic-extra-virgin-olive-oil). No corporate parent found. | "...certified organic extra virgin olive oil ... First cold pressed and never blended; Single estate production from our family groves in Campania; USDA Certified Organic; Harvest year labeled; Bottled in dark glass" Silver Award NY World Olive Oil Competition 2026 (same URL). Harvest year only (not month). | IOD query "Dell'Orto": No records available. Organic claim brand-page-only. | Mostly: dark glass, single estate, harvest year not month | UNVERIFIED (organic proof missing; keep as non-organic fallback only) |
++| Masseria Estate | "independent, family-owned business" working with producers on Mount Etna (https://masseriaestate.com/) | "Masseria is a USDA Certified Organic, single-origin extra virgin olive oil, made from 100% Nocellara Etnea olives ... Harvest Date: November 2025, Bottled Date: September 2026, Polyphenol 367 mg/kg ... packaged in tin-plated steel" (https://masseriaestate.com/). Ships from Sicily. | IOD query "Masseria": No records available. Brand-page-only. | Tin not dark bottle (equivalent light block); harvest + bottled dates shown | UNVERIFIED (organic proof missing) |
++| Deliba | Cosmano family estate, Molochio, Calabria; Deliba imports and ships from NJ (https://delibaoliveoil.com/) | Two native Calabrian cultivars, grown/milled on the estate, harvest month/year stated per cultivar, full lab PDFs public (e.g. 2025 Ottobratico 629 mg/kg report 37823). Full ingredient line and bottle type not seen this run. Organic NOT claimed in text seen. (https://delibaoliveoil.com/) | Lab reports on site (brand-page-only; not opened) | Likely: harvest dated, one country; dark bottle not confirmed | UNVERIFIED (product page and bottle not read) |
++| Susafa via Masseria Groves | Susafa estate, Polizzi Generosa, Sicily; sold by shop.masseriagroves.com. Owner not checked. | "500 ml tins of certified-organic extra virgin olive oil ... Biancolilla, Carolea and Nocellara ... harvest and lot dates hand-written on every tin ... Certified organic (IT BIO 004)" (https://shop.masseriagroves.com/products/the-tin) | IOD query "Susafa": No records. EU cert code only. | Tin, harvest date | UNVERIFIED |
++| Podere Spedalone, Acropolis Organics, The Olive Table, Kasandrinos, Papa Vince, McEvoy Ranch, Olivewood, Seka Hills | Not verified: Podere Spedalone and Acropolis pages failed to fetch; McEvoy collection page returned "No products found" (https://www.mcevoyranch.com/collections/olive-oil); the others not fetched (budget) | n/a | n/a | n/a | UNVERIFIED |
++
++Olive oil KEEP: Oliva Dorado, Klio. Gap: need 1-3 more (Dell'Orto/Masseria/Deliba need organic or lab proof check; McEvoy/Seka Hills/Olivewood unchecked; no US-grown estate confirmed).
++
++## HONEY (rung: raw unfiltered, producer and origin named, honey only; USDA Organic a plus)
++
++| brand | owner (source URL) | full ingredients/product text (product URL) | certifier proof (URL) | fits rung | verdict |
++|---|---|---|---|---|---|
++| Wai Meli (Big Island Moonbow Farms LLC) | Small-scale beekeeping farm, Paauilo, Hawaii, "our family and our bees", organic since 2011 (https://waimeli.com/pages/about-us). No parent found. | Lehua: "Foraged from the vibrant blossoms of the Ohi'a ... forests surrounding our farm in Pa'auilo Mauka ... USDA certified organic. Net Weight: 16 ounces" (https://waimeli.com/products/lehua-blossom-honey-16oz). Site: "100% pure, raw Hawaiian honey", "unheated", unfiltered per wholesale page (https://waimeli.com/). No separate "Ingredients:" line fetched; wording is "100% pure". | IOD: "Big Island Moonbow Farms L.L.C. DBA Wai Meli [WFCFO] Where Food Comes From Organic, Certified, Paauilo HI, CROPS Forage/Pasture, HANDLING Honey (Kiawe...; Macadamia...; Lehua...; Eucalyptus...; Christmas...)" (queried this run). Brand page: NOP ID 9092516104; Kiawe honey is NOT certified organic (https://waimeli.com/pages/organic-certification). | Yes: raw, single named origin, organic | KEEP (use the organic varietals only: Lehua, Eucalyptus, Christmas Berry, Macadamia; ships nationwide not confirmed, Hawaii-origin) |
++| Killer Bees Honey | Artisanal beekeeping company, Western NC, apiaries bordering Pisgah National Forest; writer Sean Collinsworth (https://www.killerbeeshoney.com, https://www.killerbeeshoney.com/blogs/musings/beyond-the-label-a-deep-dive-into-our-2026-laboratory-results). No parent stated anywhere; ownership not explicitly named. | "Raw, single-origin Appalachian wildflower honey ... Origin: Western North Carolina, USA Harvest: 2026 ... Ingredients: 100% pure honey" (https://www.killerbeeshoney.com/products/smoky-mountain-wildflower-honey). Page also says never blended, infused, heated. | Not USDA Organic (IOD query "Killer Bees": No records; the brand says honey cannot be certified organic in the US, https://www.killerbeeshoney.com/pages/our-honey). Proof is lab reports: ALS/Analytica Labs NZ 2026, 0.0% C4 sugars, no glyphosate (https://www.killerbeeshoney.com/blogs/musings/beyond-the-label-a-deep-dive-into-our-2026-laboratory-results); brand-published, not independently reproduced. | Yes: raw, origin named, honey only, adulteration lab proof | KEEP (flag: lab claims brand-published; "TA 42.3" health-ish language must not be repeated on the card) |
++| Dunsmore Honey | "family-owned and operated small farm business", Jason and Amy Dunsmore, New Braunfels TX (https://www.dunsmorehoney.com/our-values.html, https://www.dunsmorehoney.com/about-the-beekeepers.html) | "pure, raw, and unfiltered honey ... cold extracted ... 100% Texan, single origin ... never pasteurize, ultra-filter, or add anything" (https://www.dunsmorehoney.com/our-honey.html). Product page with Ingredients line not fetched. | Not organic (IOD: none). No lab proof fetched. | Yes on raw/origin/producer; no adulteration proof | KEEP with flags: sold out until July 2027 harvest (https://www.dunsmorehoney.com/); no lab proof; no organic seal |
++| Indigenous Honey | Owner not found (https://indigenousorganichoney.com) | "Raw, unfiltered wildflower honey from the forests of Uttarakhand and Himachal Pradesh, India ... never heat, pasteurize or fine-filter ... NMR-tested by Intertek (Germany)" (https://indigenousorganichoney.com/products/indigenous-honey-organic-raw-honey-multi-flower-pure-natural) | Brand page: USDA Organic via Ecocert for wildflower and spice-infused. IOD query "Indigenous Organic": No records. Brand-page-only. | Raw, origin India, lab claim | UNVERIFIED (owner unknown, cert not found) |
++| Y.S. Eco Bee Farms | "four generations" family beekeeping, organic since 1995 (https://www.ysorganic.com/) | "Raw, unfiltered, unpasteurized honey." Ingredients line not fetched (https://ysecoorganic.com/product/ys-eco-bee-farms-raw-honey-3-lb) | IOD query "Y.S. Eco": No records (legal name differs likely). | Probably | UNVERIFIED |
++| Nate's Organic Honey | Owner not checked (https://nateshoney.com/products/raw-unfiltered-organic-honey/) | "INGREDIENTS: Honey." Sourced from beekeepers "around the world" (https://nateshoney.com/products/raw-unfiltered-organic-honey/) | Brand-page-only | Fails "origin named" (global blend) | UNVERIFIED / not fit (origin) |
++
++Honey KEEP: Wai Meli, Killer Bees, Dunsmore (sold out). Gap: only 1 organic-certified KEEP; need ownership + product-page checks on Y.S. Eco and any US organic honey with named origin.
++
++## BROTH (rung: organic bone broth from pasture-raised animals, chilled or frozen; no bouillon, MSG, yeast extract)
++
++| brand | owner (source URL) | full ingredients/product text (product URL) | certifier proof (URL) | fits rung | verdict |
++|---|---|---|---|---|---|
++| Bonafide Provisions | Founder-led (founder/president Sharon Brown, chef husband Reb; https://www.bonafideprovisions.com/pages/our-story, LinkedIn 2025-08-06 post). Minority venture backers: Boulder Investment Group Reprise, AccelFoods (https://www.nosh.com/news/2016/bonafide-provisions-beefs-suja-bigr-execs/, https://www.prnewswire.com/news-releases/bonafide-provisions-launches-first-of-its-kind-keto-broth-300801126.html); PitchBook lists 5 minority VCs, ownership "privately held" (https://pitchbook.com/profiles/company/156203-47). Not PE roll-up, not public. | Frozen Organic Beef Bone Broth: "Organic Beef Broth*, Organic Onion, Organic Apple Cider Vinegar, Organic Garlic, Sea Salt, Organic Parsley. * Broth Made From Organic Grass-Fed Beef Bones And With Filtered Water." (https://www.bonafideprovisions.com/products/6-pack-frozen-organic-beef-bone-broth). Chicken is "free-range" bones, not pasture-raised (https://www.bonafideprovisions.com/pages/faqs). Ships FedEx/UPS (same FAQ). | IOD: "Bonafide Provisions, LLC. [CCOF] Certified, Carlsbad CA, HANDLING ... Beef (Bones), Bone Broth (Beef) ..." (queried this run) | Beef frozen: yes (grass-fed, organic). Chicken: free-range, not pasture-raised | KEEP for beef, flag: VC-minority; chicken wording differs from rung. Devon decides on VC backing |
++| Brodo Broth Co | Founder chef Marco Canora; chairman Jake Weinstock; CEO Andrew Garner; one disclosed $1.85M seed 2017, no PE (agg) (https://akta.pro/company-profiles/0003org/brodofication, https://www.brodo.com/about/) | Organic Chicken Bone Broth: "Filtered water, organic chicken bones & feet, organic onions, organic carrots, organic celery, himalayan sea salt, organic black peppercorns, organic bay leaves" (https://www.brodo.com/product-category/most-popular/). Described as "pantry-friendly", shelf-stable pouches. Site currently paused orders after a fire (https://www.brodo.com/). | IOD not queried. | Fails "chilled or frozen" for the pouch line; orders paused | UNVERIFIED / not fit now |
++| Reber Rock Farm | Family farm, Essex NY, Adirondacks (https://reberrockfarm.com/) | "Reber Rock Organic Chicken bones, Organic Onions, Organic Carrots, Organic Celery, Thyme & Love" frozen jars, certified organic pasture-raised chicken (https://reberrockfarm.com/store/product/chicken-stock) | IOD: "Reber Rock Farm, LLC [NOFA-NY] Certified, Essex NY, ... Poultry: Chickens, HANDLING Meat Products" (queried this run; broth not visibly itemized in truncated output) | Yes on content; delivery is Northeast only (NY VT NH ME MA CT NJ RI DE E. PA) | REGIONAL, flagged. KEEP only as regional |
++| Broth Masters | Mother and daughter, Laya and Dorothy, Michigan/NYC (https://brothmasters.com/) | Page says exclusively organic, pasture-raised bones, frozen, no preservatives; exact ingredient list not fetched (https://brothmasters.com/) | IOD query "Broth Masters": No records. Brand-page-only. | Fits on claims | UNVERIFIED (certifier proof missing) |
++| Kettle & Fire | Private-equity backed; 2025 $43M secondary buyout led by Colter Ventures, The Pritzker Organization, Northwood (https://www.just-food.com/news/kettle-fire-receives-43m-investment/, https://www.pritzkerorg.com/investments/kettle-fire); shelf-stable | n/a | n/a | PE out | DROP |
++| Osso Good, FOND, Bare Bones | Osso Good: private (agg), site appears for sale (https://akta.pro/company-profiles/0008ew9/the-osso-good-company); FOND and Bare Bones not fetched | n/a | n/a | n/a | UNVERIFIED |
++| Small farms seen (not verified for national shipping or organic seal): Hale Bone Broth (Hingham MA), Family Cow (Chambersburg PA), Triple E Farms (Romney WV), Livengood (Lancaster PA), Farm at Peace Meadows (NC) | each farm's own page from search results | e.g. Hale: "100% grass-fed and grass-finished beef bones, organic vegetables ... organic apple cider vinegar, sea salt, organic spices ... filtered water" (https://halebonebroth.com/shop-now) | none fetched | regional/uncertified | UNVERIFIED |
++
++Broth KEEP: Bonafide (beef; VC flag). Reber Rock regional. Gap: no clean nationwide organic + pasture-raised-chicken KEEP; Broth Masters is the best lead if a certificate surfaces.
++
++## WHOLE SPICES (rung: organic whole spices, one named seed or stick; no irradiation)
++
++| brand | owner (source URL) | full ingredients/product text (product URL) | certifier proof (URL) | fits rung | verdict |
++|---|---|---|---|---|---|
++| Mountain Rose Herbs | Shawn Donnille, sole owner since 2020-09-30 (https://mountainroseherbs.com/about/who-we-are/, https://www.eugenestable.org/news/mountain-rose-herbs-announces-new-ownership). Privately held, Eugene OR. | "Cinnamon, Sweet Sticks Organic ... Cinnamomum verum ... Origin: Sri Lanka" (https://mountainroseherbs.com/sweet-cinnamon-sticks); "Cumin Seed Organic ... Cuminum cyminum, Origin: Turkey, India" (https://mountainroseherbs.com/cumin-seed). Neither page shows an "Ingredients:" line; both pages displayed "Out Of Stock" when fetched, so check stock before using. | IOD: "Mountain Rose Herbs [OTCO] Oregon Tilth Certified Organic, Eugene OR, HANDLING: Other: Acacia Gum ... Ajwain Seed, ... Allspice ..." (queried this run). Certifications page: organic ensures no irradiation (https://mountainroseherbs.com/principles/certifications/) | Yes: organic, single named seed/stick | KEEP (flag: fetched pages say Out Of Stock) |
++| Red Ape Cinnamon | Founder-owned: Dan Vishny, bootstrapped, 1-10 staff (agg: https://akta.pro/company-profiles/003d5yz/red-ape-cinnamon). Ownership from aggregator only. | "Cinnamon Sticks, 1.12oz Pack. Certified Organic Cassia Cinnamon Sticks from Sumatra ... Korintje ... Country of Origin: Indonesia ... Certifications: Organic and Kosher ... Heavy Metal Testing: click" (https://redapecinnamon.com/product/cinnamon-sticks-1-12-oz-pack/). Retail listing: "not irradiated or fumigated" (Walmart page via search). No Ingredients line on brand page. | IOD: "Red Ape Cinnamon, LLC [ODA] Oregon Department of Agriculture, Certified, Eugene OR, HANDLING: Seasonings: Spices (Cassia Cinnamon Sticks), (Ceylon Cinnamon Quills Alba Grade), (Cumin Powder) ..." (queried this run) | Yes for cinnamon sticks; owner needs a first-party source | KEEP (flag: ownership via aggregator; wholesale customers reported include Hain, Beech-Nut; they are customers, not owners) |
++| Simply Organic / Frontier Co-op | Member-owned cooperative founded 1976, Norway IA, owned by its wholesale customers (https://www.frontiercoop.com/about-us). Not PE, not public. | Simply Organic Cinnamon Sticks: "Ingredients: Organic Cinnamon Sticks ... pure, AA Grade, organic Korintje cinnamon ... No ETO ... Not irradiated. Certified Organic by QAI." (https://www.simplyorganic.com/products/simply-organic-cinnamon-sticks-1-13-oz). Cumin: "Organic Cumin" (https://www.simplyorganic.com/products/simply-organic-cumin-seed-ground-2-31-oz). | IOD: "Frontier Co-op [QAI] Certified, Norway IA / North Liberty IA, HANDLING ... Anise Seed Whole, Allspice ... " (queried this run) | Yes: organic, non-irradiated stated on page | CO-OP, DEVON DECIDES (not KEEP/DROP). Evidence is clean on product and proof |
++| Burlap & Barrel | Public Benefit Corporation, co-founders Ethan Frisch and Ori Zohar, profitable bootstrapped, ~$8M 2024 revenue (https://www.burlapandbarrel.com/pages/about-us, https://www.cnbc.com/make-it/2025/04/25/burlap-barrel-ceos-how-we-grew-spice-business-from-nyc-apartment.html) | Product page and organic status not fetched | Not queried; brief says not all organic | Fails "organic" rule unless item-level organic is shown | UNVERIFIED; owner is clean, so include only items proven organic |
++| Diaspora Co., Ceylon Spice Garden | Not verified. Ceylon Spice Garden: 1-10 staff, Dallas TX (agg: https://exa.ai/library/organization/hsq2k6f9jqn); Diaspora not fetched | not fetched | not fetched | n/a | UNVERIFIED |
++
++Spice KEEP: Mountain Rose Herbs, Red Ape Cinnamon. Co-op for Devon: Simply Organic / Frontier. Gap: third independent KEEP (Burlap & Barrel items with organic proof, or another).
+diff --git a/server/lib/counterCards.js b/server/lib/counterCards.js
+index be70d0b..914b7e6 100644
+--- a/server/lib/counterCards.js
++++ b/server/lib/counterCards.js
+@@ -31,6 +31,7 @@ import doLines from './doLines.json' with { type: 'json' };
+ import { PERIMETER_SECTIONS, questionEntries, isQuestionEntry } from './perimeter.js';
+ 
+ export const TABLE = 'counter_cards';
++export const VETTED_BRANDS_NOTE = 'These are examples, not the only list. A local brand you know and trust counts too, if it meets the same rungs as this card.';
+ 
+ /* ═══════════════════════════ Section ═══════════════════════════ */
+ 
+@@ -458,6 +459,7 @@ export function projectEntry(entry, { doLine = '' } = {}) {
+     // the plain science behind the verdict. [] / null when the entry has not authored them.
+     pick_steps: Array.isArray(entry.pick_steps) ? entry.pick_steps : [],
+     science: String(entry.science || '').trim() || null,
++    vetted_brands: Array.isArray(entry.vetted_brands) ? entry.vetted_brands : [],
+ 
+     // ── expanded ──
+     why,
+@@ -522,6 +524,10 @@ export function contentUnits(entry) {
+   for (const w of entry.watch_out || []) push('watch_out', w);
+   for (const l of entry.labels_decoded || []) push('labels_decoded', `${l.term} ${l.meaning}`);
+   for (const s of entry.sources || []) push('sources', s);
++  for (const b of Array.isArray(entry.vetted_brands) ? entry.vetted_brands : []) {
++    push('vetted_brands', b.name);
++    push('vetted_brands', b.why);
++  }
+   if (entry.cart_pick) push('cart_pick', entry.cart_pick);
+   return out;
+ }
+@@ -546,6 +552,7 @@ export function coverage(entry, card) {
+       ...(card.watch_out || []),
+       ...(card.labels_decoded || []).map((l) => `${l.term} ${l.meaning}`),
+       ...(card.sources || []),
++      ...(card.vetted_brands || []).flatMap((b) => [b.name, b.why]),
+     ].join('   ')
+   );
+   const units = contentUnits(entry);
+@@ -676,7 +683,7 @@ const CARD_COLUMNS =
+   'slug, section, topic, kind, eyebrow, headline, do_line, tier, cta_item, instead, pick_steps, science, why, ' +
+   'look_for, watch_out, tier_note, detail, kristy_take, labels_decoded, sources, aliases, source, use_count, ' +
+   // Keep the essentials shelf and its authored order on every read path.
+-  'essential, essential_rank, family, delta';
++  'essential, essential_rank, family, delta, vetted_brands';
+ 
+ // A real select, never a head:true count — PostgREST answers 204 / null / no error for a
+ // table that does not exist, which reads as "present, empty" and would render the counter
+@@ -684,10 +691,17 @@ const CARD_COLUMNS =
+ async function selectCards(client, apply) {
+   if (!client) return null;
+   try {
+-    let { data, error } = await apply(client.from(TABLE).select(CARD_COLUMNS));
++    let columns = CARD_COLUMNS;
++    let { data, error } = await apply(client.from(TABLE).select(columns));
++    // vetted_brands ships in additive SQL; keep older deployments readable.
++    if (error && /\bvetted_brands\b/.test(error.message || '')) {
++      columns = columns.replace(', vetted_brands', '');
++      ({ data, error } = await apply(client.from(TABLE).select(columns)));
++    }
+     // family/delta ship in additive SQL; until it is applied, read the legacy columns.
+     if (error && /\b(family|delta)\b/.test(error.message || '')) {
+-      ({ data, error } = await apply(client.from(TABLE).select(CARD_COLUMNS.replace(', family, delta', ''))));
++      columns = columns.replace(', family, delta', '');
++      ({ data, error } = await apply(client.from(TABLE).select(columns)));
+     }
+     if (error) return null;
+     return (data || []).map(rowToCard);
+diff --git a/server/lib/schemaContract.test.js b/server/lib/schemaContract.test.js
+index 0f7e94f..68159af 100644
+--- a/server/lib/schemaContract.test.js
++++ b/server/lib/schemaContract.test.js
+@@ -129,6 +129,7 @@ test('EVERY key cardToRow emits is a declared column of counter_cards', () => {
+     kristy_take: '',
+     labels_decoded: [],
+     sources: [],
++    vetted_brands: [],
+     aliases: ['probe'],
+     source: 'generated',
+     query_seed: 'probe',
+diff --git a/server/test/acceptance/vb-1.test.js b/server/test/acceptance/vb-1.test.js
+new file mode 100644
+index 0000000..ef8e7e9
+--- /dev/null
++++ b/server/test/acceptance/vb-1.test.js
+@@ -0,0 +1,94 @@
++// vb-s1 acceptance: vetted_brands column, projection, passthrough, shared note (C1-C8).
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { fileURLToPath } from 'node:url';
++import { dirname, join } from 'node:path';
++import {
++  projectEntry, cardToRow, rowToCard, forViewer, DEPTH_FIELDS, contentUnits, coverage, getCard, VETTED_BRANDS_NOTE,
++} from '../../lib/counterCards.js';
++
++const SERVER = join(dirname(fileURLToPath(import.meta.url)), '../..');
++const ROOT = join(SERVER, '..');
++const src = readFileSync(join(SERVER, 'lib/counterCards.js'), 'utf8');
++const BRANDS = [
++  { name: 'Meadow Ridge Farm', why: 'Certified Humane pasture-raised chicken, moved to fresh grass daily.', source: 'https://example.org/a', owner: 'Family owned.' },
++  { name: 'Oak Hollow', why: 'Pasture-raised hens, with the Certified Humane seal.', source: 'https://example.org/b', owner: 'Family owned.' },
++  { name: 'Quiet Creek Farm', why: 'Raised on pasture and finished on grass, seal on the carton.', source: 'https://example.org/c', owner: 'Family owned.' },
++];
++const entry = { id: 'vb_probe', title: 'Probe', category: 'produce', decision: 'A headline.', vetted_brands: BRANDS };
++
++test('C1 projectEntry carries vetted_brands and it survives the row mapping', () => {
++  const card = projectEntry(entry);
++  assert.deepEqual(card.vetted_brands, BRANDS);
++  const row = cardToRow(card);
++  assert.deepEqual(row.vetted_brands, BRANDS);
++  assert.deepEqual(rowToCard(row).vetted_brands, BRANDS);
++});
++
++test('C2 CARD_COLUMNS selects vetted_brands and not brands_note', () => {
++  const m = src.match(/const CARD_COLUMNS =([\s\S]*?);/);
++  assert.ok(m, 'CARD_COLUMNS must be found');
++  const cols = m[1].match(/'([^']*)'/g).join('').replace(/'/g, '').split(',').map((c) => c.trim());
++  assert.ok(cols.includes('vetted_brands'));
++  assert.ok(!cols.includes('brands_note'));
++});
++
++test('C3 free viewers receive vetted_brands; it is not a depth field', () => {
++  assert.ok(!DEPTH_FIELDS.includes('vetted_brands'));
++  assert.deepEqual(forViewer(projectEntry(entry), { premium: false }).vetted_brands, BRANDS);
++});
++
++test('C4 absent or malformed key projects to []', () => {
++  const { vetted_brands, ...rest } = entry;
++  assert.deepEqual(projectEntry(rest).vetted_brands, []);
++  assert.deepEqual(projectEntry({ ...rest, vetted_brands: 'x' }).vetted_brands, []);
++});
++
++test('C5 a select that fails on vetted_brands retries without it and keeps family/delta', async () => {
++  const seen = [];
++  const client = {
++    from() {
++      return {
++        select(cols) {
++          seen.push(cols);
++          const q = {
++            eq: () => q, limit: () => q, order: () => q,
++            then(resolve) {
++              if (/vetted_brands/.test(cols)) resolve({ data: null, error: { message: 'column counter_cards.vetted_brands does not exist' } });
++              else resolve({ data: [{ slug: 'vb_probe', do_line: 'Do it.' }], error: null });
++            },
++          };
++          return q;
++        },
++      };
++    },
++  };
++  const card = await getCard('vb_probe', client);
++  assert.equal(seen.length, 2, 'one retry');
++  assert.ok(/vetted_brands/.test(seen[0]));
++  assert.ok(!/vetted_brands/.test(seen[1]));
++  assert.ok(/, family, delta/.test(seen[1]), 'family/delta stay on the retry');
++  assert.equal(card?.slug, 'vb_probe');
++});
++
++test('C6 contentUnits and coverage see the brands', () => {
++  const units = contentUnits(entry).filter((u) => u.field === 'vetted_brands');
++  assert.equal(units.length, 6);
++  const card = projectEntry(entry);
++  assert.deepEqual(coverage(entry, card).unmapped, []);
++  assert.ok(coverage(entry, { ...card, vetted_brands: [] }).unmapped.length > 0, 'a card that lost its brands must report unmapped units');
++});
++
++test('C7 the SQL adds the column and the schema contract names it', () => {
++  const sql = readFileSync(join(ROOT, 'supabase/counter_cards_vetted_brands.sql'), 'utf8');
++  assert.match(sql, /add column if not exists vetted_brands jsonb not null default '\[\]'/i);
++  assert.ok(!/brands_note/.test(sql));
++  assert.ok(/vetted_brands/.test(readFileSync(join(SERVER, 'lib/schemaContract.test.js'), 'utf8')));
++});
++
++test('C8 the shared note is one constant, not a card field', () => {
++  assert.equal(VETTED_BRANDS_NOTE, 'These are examples, not the only list. A local brand you know and trust counts too, if it meets the same rungs as this card.');
++  assert.ok(VETTED_BRANDS_NOTE.split(/\s+/).length <= 30);
++  assert.ok(!('brands_note' in projectEntry(entry)));
++});
+diff --git a/supabase/counter_cards_vetted_brands.sql b/supabase/counter_cards_vetted_brands.sql
+new file mode 100644
+index 0000000..4038f3d
+--- /dev/null
++++ b/supabase/counter_cards_vetted_brands.sql
+@@ -0,0 +1,9 @@
++-- Vetted brands: FREE authored examples on counter cards.
++--
++-- NOT YET APPLIED. Apply this BEFORE the server code that selects this column deploys:
++-- CARD_COLUMNS in server/lib/counterCards.js names it, and a select naming a missing
++-- column fails.
++--
++-- vetted_brands: jsonb array of {name, why, source, owner}. The empty default fills
++-- existing rows; projectEntry always sends an array. This field is FREE.
++alter table counter_cards add column if not exists vetted_brands jsonb not null default '[]'::jsonb;

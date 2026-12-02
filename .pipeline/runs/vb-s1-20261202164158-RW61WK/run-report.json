@@ -1,0 +1,122 @@
+{
+  "kind": "build",
+  "runId": "vb-s1-20261202164158-RW61WK",
+  "piece_id": "/Users/m1/kristy:vb-s1",
+  "attempt": 2,
+  "spec": "/Users/m1/kristy/.pipeline/specs/vb-s1.md",
+  "tier": "T1",
+  "ui": false,
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "status": "GREEN",
+  "model_requested": "gpt-6.1-sol",
+  "model_observed": "unobserved",
+  "model_mismatch": false,
+  "violations": [],
+  "usage": {
+    "input": 606563,
+    "cached": 549760,
+    "output": 2599,
+    "reasoning": 204
+  },
+  "over_ceiling": false,
+  "ms": 445425,
+  "wait_ms": 300002,
+  "codexVersion": "codex-cli 0.159.1",
+  "project": "kristy",
+  "project_type": "unknown",
+  "vendor": "codex",
+  "route_id": "codex:gpt-6.1-sol:medium",
+  "rate_limits": null,
+  "models": null,
+  "first_try_green": true,
+  "fix_rounds": 0,
+  "green": true,
+  "stale_skills": [
+    "claude-api",
+    "supabase",
+    "supabase-postgres-best-practices",
+    "vercel-react-best-practices"
+  ],
+  "acceptance": 1,
+  "started_at": "2026-12-02T15:41:58.548Z",
+  "builder_started": true,
+  "attempts": [
+    {
+      "execution_id": "32510144-21a5-46a7-894f-56f7f54c0c31:vb-s1-20261202164158-RW61WK:0",
+      "round": 0,
+      "model": "gpt-6.1-sol",
+      "vendor": "codex",
+      "events_path": "/Users/m1/kristy/.pipeline/runs/vb-s1-20261202164158-RW61WK/events-0.jsonl",
+      "usage": {
+        "input": 606563,
+        "cached": 549760,
+        "output": 2599,
+        "reasoning": 204
+      },
+      "tokens": 609162,
+      "mem_free_mb": 193,
+      "code": 0,
+      "timed_out": false,
+      "events": {
+        "sessionId": "01a23770-0bd6-71c0-96c7-894e83416529",
+        "usage": {
+          "input": 606563,
+          "cached": 549760,
+          "output": 2599,
+          "reasoning": 204
+        },
+        "finalMessage": "{\"status\":\"done\",\"files_changed\":[\"supabase/counter_cards_vetted_brands.sql\",\"server/lib/counterCards.js\",\"server/lib/schemaContract.test.js\"],\"criteria\":[{\"id\":\"C1\",\"met\":true,\"evidence\":\"Acceptance passed: brands survive projection and row round-trip.\"},{\"id\":\"C2\",\"met\":true,\"evidence\":\"Acceptance passed: CARD_COLUMNS selects vetted_brands without brands_note.\"},{\"id\":\"C3\",\"met\":true,\"evidence\":\"Acceptance passed: free viewers receive brands; DEPTH_FIELDS unchanged.\"},{\"id\":\"C4\",\"met\":true,\"evidence\":\"Acceptance passed: absent and non-array values project to [].\"},{\"id\":\"C5\",\"met\":true,\"evidence\":\"Acceptance and supplemental checks passed: chained three-attempt fallback, legacy-only fallback, and remaining errors.\"},{\"id\":\"C6\",\"met\":true,\"evidence\":\"Acceptance and supplemental checks passed: six units in authored order; lost brands report unmapped content.\"},{\"id\":\"C7\",\"met\":true,\"evidence\":\"SQL declares the FREE column, marks NOT YET APPLIED, and requires application before deployment. fullCard includes vetted_brands beside sources.\"},{\"id\":\"C8\",\"met\":true,\"evidence\":\"Acceptance passed: exact shared constant; no per-card note.\"},{\"id\":\"C9\",\"met\":true,\"evidence\":\"READY: focused tests 18 passed; full server suite 3590 passed, 0 failed; git diff --check passed. NOTES: acceptance file was present. Verification used Node v26.7.0; Node 22 remains unchecked. Migration not applied; no commit.\"}],\"questions\":[],\"kind\":null}",
+        "commands": [
+          "/bin/zsh -lc 'cat /Users/m1/.agents/skills/pb-forge/SKILL.md; rg --files -g AGENTS.md -g report.schema.json -g vb-1.test.js -g counter_cards_vetted_brands.sql; git status --short'",
+          "/bin/zsh -lc 'cat server/test/acceptance/vb-1.test.js server/lib/schemaContract.test.js server/lib/ktightPassthrough.test.js supabase/counter_cards_ktight.sql; cat server/lib/counterCards.js; cat server/lib/perimeter.js; cat package.json server/package.json'",
+          "/bin/zsh -lc \"cat supabase/counter_cards_ktight.sql; sed -n '1,80p' server/lib/counterCards.js; sed -n '360,780p' server/lib/counterCards.js; node --version\"",
+          "/bin/zsh -lc 'node --test server/test/acceptance/vb-1.test.js server/lib/schemaContract.test.js server/lib/ktightPassthrough.test.js'",
+          "/bin/zsh -lc \"node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { getCard, contentUnits } from './server/lib/counterCards.js';\nconst brands = [{name: 'First name', why: 'First reason'}, {name: 'Second name', why: 'Second reason'}, {name: 'Third name', why: 'Third reason'}];\nassert.deepEqual(contentUnits({vetted_brands: brands}), brands.flatMap(b => [{field:'vetted_brands',text:b.name},{field:'vetted_brands',text:b.why}]));\nfor (const errors of [\n  ['column vetted_brands missing', 'column family missing', null],\n  ['column delta missing', null],\n  ['column vetted_brands missing', 'column delta missing', 'unrelated error'],\n  ['unrelated error'],\n]) {\n  const seen = [];\n  const client = {from() {return {select(cols) {\n    const error = errors[seen.length];\n    seen.push(cols);\n    const q = {eq: () => q, limit: () => q, then(resolve) {resolve({data: error ? null : [{slug:'vb_probe',do_line:'Do it.'}],error:error ? {message:error} : null});}};\n    return q;\n  }}}};\n  const result = await getCard('vb_probe', client);\n  assert.equal(seen.length, errors.length);\n  assert.equal(result?.slug ?? null, errors.at(-1) ? null : 'vb_probe');\n  if (errors[0].includes('vetted_brands')) {\n    assert.ok(\"'!seen[1].includes('\"'vetted_brands'));\n    assert.ok(seen[1].includes(', family, delta'));\n    assert.ok(\"'!seen[2].includes('\"', family, delta'));\n    assert.ok(\"'!seen[2].includes('\"'vetted_brands'));\n  } else if (errors[0].includes('delta')) {\n    assert.ok(\"'!seen[1].includes('\"', family, delta'));\n    assert.ok(seen[1].includes('vetted_brands'));\n  }\n}\nconsole.log('PASS: authored unit order, chained fallback, legacy-only fallback, remaining error handling.');\nJS\"",
+          "/bin/zsh -lc 'git diff --check; git diff --stat; git diff -- server/lib/counterCards.js server/lib/schemaContract.test.js; cat supabase/counter_cards_vetted_brands.sql'",
+          "/bin/zsh -lc 'tail -n 14 /private/tmp/vb-s1-npm-test.log'",
+          "/bin/zsh -lc 'tail -n 12 /private/tmp/vb-s1-npm-test.log'",
+          "/bin/zsh -lc 'npm test > /private/tmp/vb-s1-npm-test.log 2>&1'",
+          "/bin/zsh -lc 'tail -n 12 /private/tmp/vb-s1-npm-test.log; git diff --check; git status --short'"
+        ],
+        "errors": [],
+        "unknownTypes": [
+          "item.started"
+        ],
+        "skipped": 0,
+        "rateLimits": null,
+        "models": []
+      }
+    }
+  ],
+  "tokens": 609162,
+  "repo": "/Users/m1/kristy",
+  "class": null,
+  "pre_existing_changed": [],
+  "baseline": {
+    "ms": 215,
+    "key": "9fdc9c57e629d70f844548f51996910b4455be569d30e03a6e168fdcace9a97e",
+    "cached": false
+  },
+  "report_path": "/Users/m1/kristy/.pipeline/runs/vb-s1-20261202164158-RW61WK/run-report.json",
+  "execution_id": "32510144-21a5-46a7-894f-56f7f54c0c31:vb-s1-20261202164158-RW61WK:0",
+  "mem_free_mb": 193,
+  "host_verify_runs": [],
+  "verify_runs": [
+    {
+      "name": "verify",
+      "code": 0,
+      "ms": 42112,
+      "tail": "ok 3586 - section rules: sources exist in the KB\n  ---\n  duration_ms: 0.177541\n  type: 'test'\n  ...\n# Subtest: section rules: voice and claim bans\nok 3587 - section rules: voice and claim bans\n  ---\n  duration_ms: 1.747291\n  type: 'test'\n  ...\n# Subtest: section rules: beyond lines name a source past the store, in voice\nok 3588 - section rules: beyond lines name a source past the store, in voice\n  ---\n  duration_ms: 0.541375\n  type: 'test'\n  ...\n# [kristy] ANTHROPIC_API_KEY is not set — AI calls will fail.\n# [kristy] SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set — database calls will fail.\n# Subtest: universe mode: known-covered row covered, garbage row uncovered, carried apart\nok 3589 - universe mode: known-covered row covered, garbage row uncovered, carried apart\n  ---\n  duration_ms: 165.053\n  type: 'test'\n  ...\n# Subtest: CARRIED_HINTS lists brand rows and is wired into suspect()\nok 3590 - CARRIED_HINTS lists brand rows and is wired into suspect()\n  ---\n  duration_ms: 1.230625\n  type: 'test'\n  ...\n1..3590\n# tests 3590\n# suites 0\n# pass 3590\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 41664.589",
+      "failures": [],
+      "raw_path": "/Users/m1/kristy/.pipeline/runs/vb-s1-20261202164158-RW61WK/verify-0/gate-0.txt",
+      "timedOut": false,
+      "trustworthy": true,
+      "round": 0,
+      "pre_existing": [],
+      "regressions": []
+    }
+  ],
+  "completed_at": "2026-12-02T15:49:23.973Z",
+  "readiness": "READY"
+}
