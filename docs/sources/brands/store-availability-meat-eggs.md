@@ -1,0 +1,96 @@
+# Store availability: beef, chicken, eggs, pork, lamb (R4), researched 2026-12-05
+
+Bar: stocked on shelf at Whole Foods Market (WF) or Sprouts Farmers Market (Sprouts). Natural Grocers, Trader Joe's, Costco are bonus only. Farm-direct and mail-order do not count.
+Ownership and practice checks come from `pilot-verified.md`, `beef-more.md`, `pork-lamb-cured.md` plus the sources below.
+
+## Method and limits, stated first
+
+- Pages were read through Exa search and fetch highlights and WebFetch. Where WebFetch returned 403 (wholefoodsmarket.com/local/missouri, wholefoodsmarket.com quality standards, thousandhillslifetimegrazed.com/pages/where-to-buy 404), the text came from the Exa highlight of that same URL.
+- Retailer product pages (shop.sprouts.com, wholefoodsmarket.com/grocery/product) prove a SKU is listed online, not that every store stocks it. Each row names regional limits where a source gave them.
+- Sprouts and WF store-by-store lists were not obtainable. "Regional" below means the source named regions.
+- The brand's own claim is marked "own claim" when no retailer page or third party confirmed it.
+- Prices seen on retailer pages are deliberately omitted.
+
+## Beef (100% grass-fed AND finished, no hormones)
+
+| brand | owner | why | stores confirmed (source, date) | regional limits | verdict |
+|---|---|---|---|---|---|
+| Thousand Hills Lifetime Grazed | Matt Maier, founder-owner, Minnesota (meatpoultry.com, see pilot-verified.md) | Cattle never fed grain; American Grassfed Association certified; roughly 40 family farms. | Sprouts: product page "Thousand Hills Lifetime Grazed Unseasoned 100% Grass Fed Beef Patties 5 Pack", fetched 2026-12-05, https://shop.sprouts.com/store/sprouts/products/57451245-unseasoned-beef-patties-2-lb . Brand page quotes a shopper seeing patties at a new Sprouts, https://thousandhillslifetimegrazed.com/ . WF: "select Whole Foods" per https://grassfedsource.com/brands/thousand-hills/ (secondary, undated). Bonus: Natural Grocers and Sprouts via https://www.doordash.com/brands/thousand-hills | Sprouts patties and ground; WF select only; strongest in upper Midwest | KEEP |
+| Hickory Nut Gap | Jamie and Amy Ager, fourth-generation family (pilot docs) | Pasture-raised, grass-fed and grass-finished beef from partner family farms; no hormones, no antibiotics. | Sprouts: "All Sprouts locations, more than 500 stores, now offer Hickory Nut Gap Farms Vital Blend", Perishable News dated 2026-10-15, https://perishablenews.com/meatpoultry/hickory-nut-gap-farms-expands-retail-availability-nationwide-with-sprouts-farmers-market-launch/ . WF: "Whole Foods Market stores in the Southeast" (same article); brand home page "available at Whole Foods Markets and Sprouts Farmers Markets regionally", https://hickorynutgap.com/ , fetched 2026-12-05 | Sprouts national for Vital Blend ground beef with organ meat; WF Southeast | KEEP |
+| Force of Nature Meats | Founder-led LLC with venture minority backing, no conglomerate parent (pilot-verified.md) | Beef 100% grass-fed and grass-finished from regenerative ranches; no antibiotics or added hormones. | WF: product page "Force of Nature Meats 100% Grass-fed Ground Beef Ancestral Blend", https://www.wholefoodsmarket.com/grocery/product/force-of-nature-meats-force-of-nature-meats-100-grass-fed-ground-beef-ancestral-blend-beef-with-liver-heart-regenerative-16oz-b085yv7bgb ; frozen ground carries GAP Step 4 on its WF page. Sprouts: https://shop.sprouts.com/store/sprouts/products/21298383-force-of-nature-ground-beef-16-oz . Trade press: "sales through leading national natural products-oriented retailers Whole Foods and Sprouts", The National Provisioner 2026-08-13, https://www.provisioneronline.com/articles/121058-force-of-nature-meats-aims-to-tap-into-consumers-quest-for-real-food . Bonus: Publix, H-E-B | National WF and Sprouts; ground beef focus | KEEP (named certifier for beef still unverified per pilot-verified.md; WF requires third-party grass-fed certification for the label) |
+| Eel River Organic Beef | Founder Clint Victorine with family ranches, Humboldt CA (meatpoultry.com 2022) | Certified organic, 100% grass-fed and grass-finished; no antibiotics, hormones or feed additives. | WF: "now available at select Whole Foods Market stores in Northern California, Oregon, and Washington", and Southern California, Las Vegas, Arizona, Hawaii since 2011, https://www.meatpoultry.com/articles/26799-eel-river-organic-beef-expands-its-distribution (2022-06-23). WF product page "Organic Grass-Fed Ground Beef 85/15", https://www.wholefoodsmarket.com/grocery/product/eel-river-organic-beef-organic-grass-fed-ground-beef-85-15-16-ounce-b084wp7xtt . Sprouts: not found (shelf tracker shows it absent) | West Coast, Southwest, Hawaii; WF only | KEEP |
+| Rain Crow Ranch | Whisnant family, Doniphan MO (https://www.wholefoodsmarket.com/local/missouri , Exa highlight) | American Grassfed Association certified 100% grass-fed; Global Animal Partnership Step 4; never antibiotics or hormones. | WF: listed as a local Missouri partner "Whisnant Family, Owners", https://www.wholefoodsmarket.com/local/missouri (undated; page returned 403 to WebFetch, text from Exa). WF Midwest launch, Riverfront Times 2010, https://www.riverfronttimes.com/food-drink/whole-foods-announces-grass-fed-beef-nationwide-but-one-missouri-ranch-has-been-doing-it-for-years-2628980 (old). Ranch claims: https://raincrowranch.com/ | Missouri and Midwest WF; WF product SKU page not found | KEEP (current SKU page unconfirmed) |
+| White Oak Pastures | Harris family | Grass-fed and grass-finished, certified. | WF supply ended: farm letter says the relationship ended 12/31/22 and beef no longer ships to WF, https://blog.whiteoakpastures.com/blog/to-whole-foods-market-customers (read as a search-result summary, not fully fetched). No Sprouts evidence | none | DROP-not-on-shelf |
+| Alderspring Ranch | Elzinga family | Organic grass-fed, strong. | Own retail list names co-ops, Atkinsons, DeKalb Farmers Market, Rainbow Foods; no WF or Sprouts, https://www.alderspring.com/faqs/retail-locations/ | Idaho, Montana, GA, AK | DROP-not-on-shelf |
+| Bachman Family Farms | Family, Deer Creek OK | Certified Grassfed. | Ships direct; no WF or Sprouts found | n/a | DROP-not-on-shelf |
+| Verde Farms | Manna Tree, private equity control (beef-more.md) | n/a | Sold at WF and Sprouts per https://grassfedsource.com/state/idaho/grass-fed-beef/ | n/a | DROP-ownership |
+| Teton Waters Ranch | Sunrise Strategic Partners and Trilantic, private equity (beef-more.md) | n/a | n/a | n/a | DROP-ownership |
+| Panorama Organic | Perdue-owned per https://grassfedsource.com/state/idaho/grass-fed-beef/ (secondary) | n/a | WF and Sprouts per same page | n/a | DROP-ownership |
+| Grass Run Farms | Program folded into JBS, "new partnership with meat powerhouse JBS" (https://oneotacoop.com/grass-run-farm-grass-fed-growth/); Sprouts steaks exist (https://www.sprouts.com/healthy-living/sprouts-100-grass-fed-angus-steaks/) | n/a | Sprouts exclusive steaks | n/a | DROP-ownership |
+| Hearst Ranch | Hearst Corporation (media group) | Seasonal grass-fed beef, SoCal WF, press release 2013-04-23, https://media.wholefoodsmarket.com/hearst-ranch-beef-moo-ves-in-to-whole-foods-market-stores1/ | stale | SoCal only | DROP-ownership |
+
+## Chicken (pasture-raised or organic; feed noted where the source states it)
+
+| brand | owner | why | stores confirmed (source, date) | regional limits | verdict |
+|---|---|---|---|---|---|
+| Pasturebird | Perdue Farms (allowed by rule; Greive family founders) | Mobile coops moved to fresh pasture daily; non-GMO, antibiotic-free. | Sprouts: "Sprouts works with Pasturebird", Sprouts sourcing FAQ last updated 2026-09-02, https://www.sprouts.com/about/chicken-sourcing/ ; product page, https://shop.sprouts.com/store/sprouts/products/28126474-no-antibiotics-ever-pasture-raised-whole-chicken-without-giblets-each ; "in Sprouts Farmers Market locations nationwide", GlobeNewswire 2026-08-26, https://finance.yahoo.com/small-business/articles/pasturebird-named-top-3-best-211100088.html . WF: not found | Sprouts nationwide; WF none | KEEP |
+| Force of Nature Meats chicken | Same as beef row | Heritage slow-growth birds, unrestricted pasture access, 100% organic feed, no antibiotics. | Own podcast: "Available now at Whole Foods Market, Sprouts and online", 2025-07-17, https://sites.libsyn.com/419846/a-better-bird-the-rebirth-of-force-of-nature-chicken (own claim); program page https://forceofnature.com/pages/chicken . No retailer SKU page found for chicken | WF and Sprouts per brand | KEEP (own claim only, no retailer chicken SKU page seen) |
+| Mary's Chicken (Pitman Family Farms) | Pitman family since 1954, brand run by third-generation sons (https://maryschickens.com/) | Family-run; organic line; heirloom chicken rated Global Animal Partnership Step 4 (pasture or outdoor foraging). | WF: product page "Mary's Chicken Whole Heirloom Chicken", https://www.wholefoodsmarket.com/grocery/product/mary-s-chicken-mary-s-chicken-whole-heirloom-chicken-b07d76jtf4 ; organic breast at Step 3, https://www.wholefoodsmarket.com/grocery/product/mary-s-chicken-organic-boneless-skinless-chicken-breast-b079m33qqb | West Coast WF mainly; Step 4 only on heirloom line | KEEP (feed soy-free not stated; an activist report disputes outdoor access, https://projectslingshot.com/us/hall-of-shame/marys-chicken/ , not weighed here) |
+| Rain Crow Ranch poultry | Whisnant family | Pasture-raised poultry, Global Animal Partnership Step 4. | WF Missouri local page, https://www.wholefoodsmarket.com/local/missouri (Exa text, undated) | Missouri | KEEP (regional; no SKU page) |
+| Greener Pastures Chicken | Closely held (pilot-verified.md) | n/a | Searched WF and Sprouts 2026-12-05; no listing found, only Wheatsville Co-op and Farmhouse Delivery | Texas | DROP-not-on-shelf |
+| Many Hands, Leaping Bear | Farm families | n/a | Farm and CSA only | New England | DROP-not-on-shelf |
+
+## Eggs (pasture-raised or organic)
+
+| brand | owner | why | stores confirmed (source, date) | regional limits | verdict |
+|---|---|---|---|---|---|
+| Pete and Gerry's | Ward and Laflamme family, third generation, B Corp (https://www.peteandgerrys.com/pages/our-story) | Certified Humane pasture-raised and organic pasture-raised lines; 108 square feet per hen; family farms. | WF: product pages "Pete & Gerry's Pasture Raised Eggs Large 18 CT" https://www.wholefoodsmarket.com/grocery/product/pete-gerry-s-pete-gerry-s-pasture-raised-eggs-large-18-ct-pasture-raised-certified-humane-b0d8byllmg and "Organic Pasture Raised Eggs" https://www.wholefoodsmarket.com/grocery/product/pete-gerry-s-pete-gerrys-organic-pasture-raised-eggs-large-12-ct-b0f8pkx2xs . Sprouts: "Pete & Gerry's Organic Free Range Large Grade A Brown Eggs", https://shop.sprouts.com/store/sprouts/products/150543-pete-and-gerry-s-eggs-organic-free-range-large-grade-a-12-ct (free-range line; Sprouts pasture line not seen). Bonus: Trader Joe's pasture-raised eggs packed by it (https://certifiedhumane.org/whos-certified/) | Northeast and Midwest base, nationwide rollout | KEEP (feed soy-free not stated) |
+| Handsome Brook Farm | Independent, founded 2007 (Cornucopia "Who Owns Organic", 2025, https://fliphtml5.com/ipdnc/uolh/Who_Owns_Organic%3F/) | Organic, pasture-raised, 108+ square feet per hen, network of small family farms, B Corp. | Sprouts: "Handsome Brook Farm Organic Pasture Raised Grade A Eggs", https://shop.sprouts.com/store/sprouts/products/17988005-handsome-brook-farm-organic-eggs-pasture-raised-12-ea . WF: older press and a ranking list only (https://www.cornucopia.org/2018/06/handsome-brook-and-humane-farm-animal-care-settle/ , 2018) | Eastern and central US | KEEP (Sprouts confirmed, WF dated) |
+| Alexandre Kids | Alexandre family, single-farm source (Cornucopia 5-star, https://www.cornucopia.org/scorecard/eggs/alexandre-kids-eggs/) | Organic pasture-raised hens in mobile coops; Certified Humane and Regenerative Organic Certified. | WF: "ALEXANDRE FAMILY FARMS, Organic Pasture Raised Large Brown Eggs, 12 ct", https://www.wholefoodsmarket.com/grocery/product/alexandre-family-farms-alexandre-family-farms-organic-pasture-raised-large-brown-eggs-12-ct-b079vr8nc7 ; Real Organic Project retail note "San Diego Ca to Whole foods markets in Seattle WA", https://realorganicproject.org/directory/alexandre-kids-eggs/ (modified 2025-12-02) | West Coast only | KEEP |
+| Utopihen Farms | Weaver family | n/a | Searched 2026-12-05; found ShopRite and Albertsons, not WF or Sprouts | East Coast, Midwest | DROP-not-on-shelf |
+| Vital Farms | Public company (pilot-verified.md) | n/a | WF stocks it | n/a | DROP-ownership |
+| Many Hands, Eight Mile Creek, Kingbird, Leaping Bear | Farm families | n/a | Farm and CSA only | regional | DROP-not-on-shelf |
+
+## Pork (pasture-raised or organic)
+
+| brand | owner | why | stores confirmed (source, date) | regional limits | verdict |
+|---|---|---|---|---|---|
+| Hickory Nut Gap | Ager family | Pasture-raised pork on partner family farms; no antibiotics or added hormones. | WF: "100% grass-fed beef and pasture raised pork" partnership, Whole Foods "Whole Story" 2024-02-19, https://wholestory.wholefoodsmarket.com/starts-at-the-farm/ . Sprouts: breakfast sausage "select Sprouts stores in the Northeast", Perishable News 2026-10-15 (URL in beef row) | WF Southeast and some Northeast; Sprouts sausage Northeast only | KEEP |
+| Thompson Farms | Thompson family, farming since 1940s (https://www.wholefoodsmarket.com/tips-and-ideas/archive/local-loan-supports-thompson-farms) | Pasture-raised, non-GMO pork, processed on the farm; Global Animal Partnership Step 4. | WF: "We sell to the following WF regions: Florida and South regions", https://thompsonfarms.com/pages/about-us ; Valdosta Daily Times 2019-04-26 award article; Find Humane 2023-11-23 lists WF locations, https://blog.findhumane.com/p/thompson-farms | Florida, South, Mid Atlantic WF; select cuts, varies by store | KEEP |
+| duBreton | Fourth-generation family business, Quebec | Organic pork, Global Animal Partnership and Certified Humane, non-GMO grains. | WF: "organic fresh pork cuts are now available in more Whole Foods Market stores across the United States", 2023-05-08, fetched 2026-12-05, https://www.dubreton.com/en-us/news/whole-foods-market-expands-distribution-dubreton-organic-pork-products | WF US-wide, about 275 stores added in 2023 | KEEP (organic, not pasture-raised) |
+| Rain Crow Ranch pork | Whisnant family | Pasture-raised pork, Global Animal Partnership Step 4. | WF Missouri local page (see beef row) | Missouri | KEEP (regional) |
+| White Oak Pastures pork | Harris family | Pastured heritage pork. | WF beef contract ended 2022 (see beef row); no pork listing found at WF or Sprouts | n/a | DROP-not-on-shelf |
+| Niman Ranch | Perdue (beef-more.md) | n/a | WF stocks it | n/a | DROP-ownership |
+
+Not counted: True Story Foods prosciutto at Sprouts (family-owned, heritage breeds, crate-free, https://www.meatpoultry.com/articles/26485-true-story-foods-prosciutto-launches-at-sprouts-stores , 2022) carries no pasture or organic claim; Singing Pastures pork sticks at Sprouts were ruled not a card brand in `pork-lamb-cured.md`.
+
+## Lamb (grass-fed or pasture)
+
+| brand | owner | why | stores confirmed (source, date) | regional limits | verdict |
+|---|---|---|---|---|---|
+| Atkins Ranch | Farmer-owned cooperative of 100+ New Zealand family farms | 100% grass-fed and pasture-raised; Global Animal Partnership Step 4; Non-GMO Project verified. | WF: "available nationwide at Whole Foods Market and select premium grocery stores", PR Newswire 2024-03-21, https://www.prnewswire.com/news-releases/atkins-ranch-introduces-a-new-contemporary-brand-design-for-their-grass-fed-lamb-from-new-zealand-302096391.html ; product page "Atkins Ranch Ground Lamb, 1lb", https://www.wholefoodsmarket.com/grocery/product/atkins-ranch-atkins-ranch-ground-lamb-1lb-b07fzfb9fg ; RNZ 2026-11-21 says WF is its major customer | Nationwide WF; imported from New Zealand | KEEP |
+| Pozzi Ranch | Joe Pozzi, fourth-generation rancher, Marin and Sonoma | Lambs grass-fed and grass-finished on pasture; no antibiotics or hormones; Step 4. | WF: "available at all Whole Foods Markets in Northern California", http://www.pozziranch.net/lamb.html ; product page "Pozzi Ranch Frenched Lamb Rib Rack", https://www.wholefoodsmarket.com/grocery/product/pozzi-ranch-pozzi-ranch-frenched-lamb-rib-rack-b09png3j8h ; NorthBay biz 2024-11-19 says Fresno, Reno, Idaho too | Northern California, Sacramento Valley, Fresno, Reno, Idaho WF | KEEP |
+| Thomas Farms | Thomas Foods International, Australian family-owned, large processor ("Australia's largest family-owned red meat producer", https://thomasfoodscanada.com/manufacturing-2/) | Australian pasture-raised, grass-fed lamb; no antibiotics or added hormones. | Sprouts: brand page "Thomas Farms products are only available in select locations", https://www.sprouts.com/healthy-living/thomas-farms/ ; product page, https://shop.sprouts.com/store/sprouts/products/3305166-thomas-farm-lamb-ground-grass-fed-16-oz (showed out of stock) | Select Sprouts stores | KEEP, flagged: family-owned but a large processor, not small. Devon to rule on size. A 2table note says one 2026 collection page has grain-finished wording for beef |
+| Anderson Ranches | Anderson family, Oregon | Grass-fed. | Seen at Good Eggs, Kowalski's, New Seasons; no WF or Sprouts evidence | n/a | DROP-not-on-shelf |
+| Cascade Creek (Superior Farms) | Employee-owned (ESOP) since 1981 (https://superiorfarms.com/our-story/) | Pasture-raised West Coast lamb. | Retail partners seen: Bristol Farms, Kowalski's; no WF or Sprouts confirmation found | n/a | DROP-not-on-shelf |
+| White Oak Pastures lamb | Harris family | n/a | WF supply ended 2022 | n/a | DROP-not-on-shelf |
+
+## Count of KEEP per archetype (bar is 3 to 5)
+
+| card | KEEP | brands |
+|---|---|---|
+| beef | 5 | Thousand Hills, Hickory Nut Gap, Force of Nature, Eel River, Rain Crow |
+| chicken | 4 | Pasturebird, Force of Nature, Mary's, Rain Crow (two are weakly sourced: Force of Nature own claim, Rain Crow undated WF page) |
+| eggs | 3 | Pete and Gerry's, Handsome Brook, Alexandre Kids |
+| pork | 4 | Hickory Nut Gap, Thompson Farms, duBreton, Rain Crow (three regional or limited) |
+| lamb | 3 | Atkins Ranch, Pozzi Ranch, Thomas Farms (Thomas flagged on size) |
+
+## Archetypes still under 3
+
+None under 3 on count. Honest weak points:
+
+- Chicken: no brand is confirmed on both chains. Pasturebird is Sprouts only; Mary's is WF only and mostly West Coast.
+- Eggs: exactly 3, and Alexandre is West Coast only, Handsome Brook is Sprouts-confirmed but WF only from older sources. No Sprouts SKU for Pete and Gerry's pasture line was seen, only its free-range line.
+- Pork: only Hickory Nut Gap and duBreton reach more than one region; duBreton is organic, not pasture-raised.
+- Lamb: the third brand depends on a size ruling; without Thomas Farms lamb has 2.
+- Soy-free or non-GMO feed was stated only where noted (Thompson non-GMO, duBreton non-GMO grains, Pasturebird non-GMO, Force of Nature organic feed, Atkins Non-GMO Project). Not stated for Pete and Gerry's pasture line, Handsome Brook beyond organic, Mary's.
