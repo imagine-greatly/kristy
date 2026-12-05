@@ -321,7 +321,53 @@
         "what does usda choice mean"
       ],
       "family": "fam_ruminant_meat",
-      "delta": "“100% grass-fed” and “grass-finished” from a certified regenerative ranch; beef alone in the ingredients."
+      "delta": "“100% grass-fed” and “grass-finished” from a certified regenerative ranch; beef alone in the ingredients.",
+      "vetted_brands": [
+        {
+          "name": "Thousand Hills",
+          "why": "Cattle never fed grain, 100% grass-fed beef from American Grassfed Association certified family farms.",
+          "source": "https://thousandhillslifetimegrazed.com/pages/american-grassfed-association",
+          "owner": "Matt Maier, founder-owner, Minnesota.",
+          "stores": [
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Hickory Nut Gap",
+          "why": "Pasture-raised, grass-fed and grass-finished beef from partner family farms, no hormones or antibiotics.",
+          "source": "https://hickorynutgap.com/pages/grassfed-beef-standards",
+          "owner": "Jamie and Amy Ager, fourth-generation family farmers.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Force of Nature",
+          "why": "Beef 100% grass-fed and grass-finished on regenerative ranches, no antibiotics or added hormones.",
+          "source": "https://www.provisioneronline.com/articles/121058-force-of-nature-meats-aims-to-tap-into-consumers-quest-for-real-food",
+          "owner": "Founder-led private company with minority venture backing.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Rain Crow Ranch",
+          "why": "Beef born, raised and finished on open grass pastures, American Grassfed Association certified.",
+          "source": "https://raincrowranch.com/",
+          "owner": "Whisnant family ranch, Doniphan, Missouri."
+        },
+        {
+          "name": "Eel River Organic Beef",
+          "why": "Certified organic beef, 100% grass-fed and grass-finished, no antibiotics, hormones or feed additives.",
+          "source": "https://www.meatpoultry.com/articles/26799-eel-river-organic-beef-expands-its-distribution",
+          "owner": "Founder Clint Victorine with family ranches, Humboldt, California.",
+          "stores": [
+            "Whole Foods"
+          ]
+        }
+      ]
     },
     {
       "id": "rotisserie_chicken",
@@ -748,7 +794,36 @@
       ],
       "instead": "If you can’t get corn- and soy-free eggs: soy-free, organic, pasture-raised, then organic pasture-raised.",
       "family": "fam_eggs",
-      "delta": "Hen shells may be white, brown or blue; color follows breed."
+      "delta": "Hen shells may be white, brown or blue; color follows breed.",
+      "vetted_brands": [
+        {
+          "name": "Pete & Gerry's",
+          "why": "Certified Humane pasture-raised eggs from family farms, with an organic pasture-raised line too.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/pete-gerry-s-pete-gerry-s-pasture-raised-eggs-large-18-ct-pasture-raised-certified-humane-b0d8byllmg",
+          "owner": "Ward and Laflamme family, third generation, B Corp.",
+          "stores": [
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "Handsome Brook Farm",
+          "why": "Organic pasture-raised eggs from a network of small family farms.",
+          "source": "https://shop.sprouts.com/store/sprouts/products/17988005-handsome-brook-farm-organic-eggs-pasture-raised-12-ea",
+          "owner": "Independent, founded 2007.",
+          "stores": [
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Alexandre Kids",
+          "why": "Organic pasture-raised hens in mobile coops, Certified Humane and Regenerative Organic Certified.",
+          "source": "https://www.cornucopia.org/scorecard/eggs/alexandre-kids-eggs/",
+          "owner": "Alexandre family, single-farm source.",
+          "stores": [
+            "Whole Foods"
+          ]
+        }
+      ]
     },
     {
       "id": "organic_worth_it_by_type",
@@ -1214,7 +1289,49 @@
       ],
       "instead": "If you can’t get deep yellow butter: butter with cream and salt only.",
       "family": "fam_concentrated_dairy_fats",
-      "delta": "Butter must be at least 80 percent milkfat, made from milk or cream alone."
+      "delta": "Butter must be at least 80 percent milkfat, made from milk or cream alone.",
+      "vetted_brands": [
+        {
+          "name": "Kerrygold",
+          "why": "Pasteurized cream and salt, from grass-fed cows on family farms.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/kerrygold-kerrygold-pure-irish-butter-salted-8-oz-b0011ekwbq",
+          "owner": "Ornua, a co-operative owned by Irish dairy co-ops and about 14,000 farming families.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Nancy's",
+          "why": "Cultured organic cream and sea salt, from pasture-raised cows on family farms.",
+          "source": "https://nancysyogurt.com/products/organic-butter/",
+          "owner": "Kesey family, three generations.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Organic Valley",
+          "why": "Organic cream from pasture-raised cows, cultured and slow-churned with salt.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/organic-valley-organic-valley-cultured-organic-pasture-butter-8-oz-b00cizcvwa",
+          "owner": "Farmer-owned cooperative of about 1,500 small family farms.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Truly Grass Fed",
+          "why": "Butter from cows that are 95% grass-fed, non-GMO verified, made from summer milk.",
+          "source": "https://www.trulygrassfed.com/frequently-asked-questions/",
+          "owner": "Tirlan, an Irish farmer co-op of about 5,000 family farms.",
+          "stores": [
+            "Whole Foods",
+            "Costco"
+          ]
+        }
+      ]
     },
     {
       "id": "whole_vs_reduced_fat_milk",
@@ -1349,7 +1466,37 @@
       ],
       "instead": "If you can’t get 100% grass-fed: organic whole milk with a low-temperature label.",
       "family": "fam_fluid_animal_milk",
-      "delta": "Whole milk on the label; skip skim, 1% and 2%."
+      "delta": "Whole milk on the label; skip skim, 1% and 2%.",
+      "vetted_brands": [
+        {
+          "name": "Kalona SuperNatural",
+          "why": "Organic grass-fed whole milk, low-temp vat pasteurized, cream on top, one ingredient.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/kalona-super-natural-kalona-supernatural-organic-milk-whole-128-fl-oz-b077zz7trn",
+          "owner": "Kalona Organics, an Open Gates Group company; milk from small Amish and Mennonite farms.",
+          "stores": [
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "Alexandre Family Farm",
+          "why": "Organic A2 whole milk from 100% grass-fed cows, family farmed since 1992.",
+          "source": "https://shop.sprouts.com/store/sprouts/products/21527902-alexandre-family-farm-organic-a2-a2-100-grass-fed-milk-48-0-fl-oz",
+          "owner": "Alexandre family, LLC, since 1992.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Organic Valley Grassmilk",
+          "why": "100% grass-fed organic whole milk from a co-op of small family farms.",
+          "source": "https://www.organicvalley.coop/products/grassmilk-whole-milk",
+          "owner": "Farmer-owned cooperative of about 1,500 small family farms.",
+          "stores": [
+            "Whole Foods"
+          ]
+        }
+      ]
     },
     {
       "id": "cheese_real_vs_processed",
@@ -1429,7 +1576,57 @@
       ],
       "instead": "If you can’t get block cheese: bagged shreds named cheese.",
       "family": "fam_real_cheese",
-      "delta": "Block or wedge; skip labels saying pasteurized process cheese food."
+      "delta": "Block or wedge; skip labels saying pasteurized process cheese food.",
+      "vetted_brands": [
+        {
+          "name": "Organic Valley Grassmilk",
+          "why": "Raw cheddar from organic grass-fed milk, with sea salt and enzymes, aged 60 days or more.",
+          "source": "https://www.organicvalley.coop/products/grassmilk-cheddar-cheese-block",
+          "owner": "Farmer-owned cooperative of about 1,500 small family farms.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Kalona SuperNatural",
+          "why": "Organic raw-milk cheese from grass-fed cows, aged 60 days or more and lab-tested.",
+          "source": "https://kalonasupernatural.com/products/organic-raw-milk-buttermilk-cheddar",
+          "owner": "Kalona Organics, an Open Gates Group company.",
+          "stores": [
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Truly Grass Fed",
+          "why": "Cheddar of milk, salt, cultures and enzymes from grass-fed cows, aged 6 to 12 months.",
+          "source": "https://www.trulygrassfed.com/frequently-asked-questions/",
+          "owner": "Tirlan, an Irish farmer co-op of about 5,000 family farms.",
+          "stores": [
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Kerrygold",
+          "why": "Irish cheese of milk, salt, cultures and rennet, from grass-fed cows.",
+          "source": "https://shop.sprouts.com/store/sprouts/products/114647135-kerrygold-dubliner-cheese",
+          "owner": "Ornua, a co-operative owned by Irish dairy co-ops and about 14,000 farming families.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Bellwether Farms",
+          "why": "Family-owned creamery; its ricotta lists Jersey cow milk, culture and salt only.",
+          "source": "https://bellwetherfarms.com/stores/",
+          "owner": "Callahan family, family-owned.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        }
+      ]
     },
     {
       "id": "yogurt_plain_vs_flavored",
@@ -1544,7 +1741,38 @@
       ],
       "instead": "If you can’t get 100% grass-fed: unflavored organic whole-milk yogurt.",
       "family": "fam_plain_cultured_dairy",
-      "delta": "Greek or unstrained yogurt with milk and cultures; skip fruit-on-the-bottom pots."
+      "delta": "Greek or unstrained yogurt with milk and cultures; skip fruit-on-the-bottom pots.",
+      "vetted_brands": [
+        {
+          "name": "Kalona SuperNatural",
+          "why": "Cream-top whole milk yogurt from pasture-grazed cows, no stabilizers or thickeners.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/kalona-super-natural-kalona-supernatural-organic-whole-milk-plain-greek-yogurt-16-fl-oz-b0817ckg7y",
+          "owner": "Kalona Organics, an Open Gates Group company; milk from small Amish and Mennonite farms.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Alexandre Family Farm",
+          "why": "Organic 100% grass-fed milk and live cultures only, vat pasteurized with cream on top.",
+          "source": "https://alexandrefamilyfarm.com/products/a2-a2-organic-100-grass-fed-yogurt",
+          "owner": "Alexandre family, LLC, since 1992.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Nancy's",
+          "why": "Organic whole milk yogurt with live cultures, from a family creamery since 1960.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/nancy-s-yogurt-nancys-yogurt-organic-whole-milk-plain-yogurt-32-oz-b000vhwlhw",
+          "owner": "Kesey family, three generations.",
+          "stores": [
+            "Whole Foods"
+          ]
+        }
+      ]
     },
     {
       "id": "raw_milk",
@@ -2955,7 +3183,30 @@
             "url": "https://www.consumerreports.org/food/decoding-the-labels-on-meat-packages/decoding-the-labels-on-meat-packages.html"
           }
         ]
-      }
+      },
+      "vetted_brands": [
+        {
+          "name": "Pasturebird",
+          "why": "Certified Humane pasture-raised chicken, raised outdoors on pasture all year.",
+          "source": "https://certifiedhumane.org/whos-certified/",
+          "owner": "Founded by the Greive family; acquired in 2019 by a national poultry company.",
+          "stores": [
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Force of Nature",
+          "why": "Heritage slow-growth chicken with unrestricted pasture access and 100% organic feed, no antibiotics.",
+          "source": "https://forceofnature.com/pages/chicken",
+          "owner": "Founder-led private company with minority venture backing."
+        },
+        {
+          "name": "Rain Crow Ranch",
+          "why": "Pasture-raised chicken from a family ranch, rated Step 4 by Global Animal Partnership.",
+          "source": "https://www.wholefoodsmarket.com/local/missouri",
+          "owner": "Whisnant family ranch, Doniphan, Missouri."
+        }
+      ]
     },
     {
       "id": "pork_cuts_and_enhanced",
@@ -3058,7 +3309,43 @@
       ],
       "instead": "USDA Organic pork with pork the only ingredient.",
       "family": "fam_poultry_pork",
-      "delta": "“Pastured” pork, Animal Welfare Approved; pork alone in the ingredients."
+      "delta": "“Pastured” pork, Animal Welfare Approved; pork alone in the ingredients.",
+      "vetted_brands": [
+        {
+          "name": "Hickory Nut Gap",
+          "why": "Pasture-raised pork from partner family farms, no antibiotics or added hormones.",
+          "source": "https://wholestory.wholefoodsmarket.com/starts-at-the-farm/",
+          "owner": "Jamie and Amy Ager, fourth-generation family farmers.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Thompson Farms",
+          "why": "Pasture-raised, non-GMO pork processed on the family farm, rated Step 4 by Global Animal Partnership.",
+          "source": "https://thompsonfarms.com/collections/thompson-farms-pork",
+          "owner": "Thompson family, farming since the 1940s.",
+          "stores": [
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "duBreton",
+          "why": "Organic pork, Certified Humane, from pigs fed non-GMO grains.",
+          "source": "https://www.dubreton.com/en-us/news/whole-foods-market-expands-distribution-dubreton-organic-pork-products",
+          "owner": "Fourth-generation family business, Quebec.",
+          "stores": [
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "Rain Crow Ranch",
+          "why": "Pasture-raised pork from a family ranch, rated Step 4 by Global Animal Partnership.",
+          "source": "https://www.wholefoodsmarket.com/local/missouri",
+          "owner": "Whisnant family ranch, Doniphan, Missouri."
+        }
+      ]
     },
     {
       "id": "deli_meat_uncured",
@@ -3279,7 +3566,56 @@
         "which sardines should i buy"
       ],
       "family": "fam_tinned_fish",
-      "delta": "Sardines and canned salmon with edible bones; skip skinless, boneless versions."
+      "delta": "Sardines and canned salmon with edible bones; skip skinless, boneless versions.",
+      "vetted_brands": [
+        {
+          "name": "Safe Catch",
+          "why": "Wild skipjack, every fish tested for mercury; the Elite can holds tuna alone.",
+          "source": "https://shop.sprouts.com/store/sprouts/products/19652755-safe-catch-wild-tuna-pure-5-oz",
+          "owner": "Founder-led and private; founders bought out shareholders in 2013.",
+          "stores": [
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "American Tuna",
+          "why": "Pole-and-line albacore with the Marine Stewardship Council seal, packed with sea salt alone.",
+          "source": "https://americantuna.com/pages/about",
+          "owner": "Founded 2005 by six pole-and-line fishing families; UK family-owned parent.",
+          "stores": [
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "BELA",
+          "why": "Wild sardines in organic extra virgin olive oil, from a family- and veteran-owned company.",
+          "source": "https://www.belabrandseafood.com/pages/our-story",
+          "owner": "Family and veteran owned, founded by a mother and son.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Patagonia Provisions",
+          "why": "Sardines in organic extra virgin olive oil with salt, three ingredients.",
+          "source": "https://www.patagonia.com/product/sardines-in-olive-oil/145101.html",
+          "owner": "Patagonia Purpose Trust and Holdfast Collective.",
+          "stores": [
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Crown Prince Natural",
+          "why": "Wild sardines hand packed in olive oil, from a family company since 1948.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/crown-prince-crown-prince-natural-skinless-boneless-sardines-in-pure-olive-oil-3-75-ounce-can-packaging-may-vary-b00jsca3k8",
+          "owner": "Crown Prince, Inc., American family-owned since 1948, third generation.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        }
+      ]
     },
     {
       "id": "farmed_fish_by_species",

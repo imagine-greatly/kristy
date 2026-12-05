@@ -26,6 +26,13 @@ test('C1 projectEntry carries vetted_brands and it survives the row mapping', ()
   assert.deepEqual(rowToCard(row).vetted_brands, BRANDS);
 });
 
+test('C1b brands carrying stores pass through unchanged', () => {
+  const withStores = BRANDS.map((b, i) => (i === 0 ? { ...b, stores: ['Whole Foods', 'Sprouts'] } : b));
+  const card = projectEntry({ ...entry, vetted_brands: withStores });
+  assert.deepEqual(card.vetted_brands, withStores);
+  assert.deepEqual(rowToCard(cardToRow(card)).vetted_brands, withStores);
+});
+
 test('C2 CARD_COLUMNS selects vetted_brands and not brands_note', () => {
   const m = src.match(/const CARD_COLUMNS =([\s\S]*?);/);
   assert.ok(m, 'CARD_COLUMNS must be found');

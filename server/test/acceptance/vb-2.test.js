@@ -61,6 +61,17 @@ test('C2 each single defect yields exactly its code', () => {
   one('blocked in why', withWhy('Certified Humane pasture-raised chicken sold by Tyson.'), 'VB_OWNER_BLOCKED');
 });
 
+test('C2b stores is optional and closed-list', () => {
+  assert.deepEqual(codes(withItem(0, { stores: ['Whole Foods', 'Sprouts'] })), [], 'valid stores');
+  assert.deepEqual(codes(withItem(0, { stores: ["Trader Joe's", 'Costco'] })), [], 'valid stores');
+  assert.deepEqual(codes(BASE), [], 'absent stores');
+  assert.deepEqual(codes(withItem(0, { stores: [] })), ['VB_STORES'], 'empty array');
+  assert.deepEqual(codes(withItem(0, { stores: ['Kroger'] })), ['VB_STORES'], 'unknown store');
+  assert.deepEqual(codes(withItem(0, { stores: ['Sprouts', 'Sprouts'] })), ['VB_STORES'], 'duplicate');
+  assert.deepEqual(codes(withItem(0, { stores: 'Sprouts' })), ['VB_STORES'], 'non-array');
+  assert.deepEqual(codes(withItem(0, { stores: ['Sprouts'], logo: 'x' })), ['VB_KEYS'], 'other extra key still VB_KEYS');
+});
+
 test('C3 positives stay allowed, comparisons and conglomerates fail', () => {
   assert.deepEqual(codes(withWhy('No antibiotics, raised on pasture.')), []);
   assert.ok(codes(withWhy('Raised on pasture, cleaner than other brands.')).includes('VB_NEGATIVE'));

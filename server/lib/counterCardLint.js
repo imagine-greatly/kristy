@@ -1644,6 +1644,7 @@ const VB_BLOCKED = new RegExp(
   `(?<![\\p{L}\\p{N}_])(?:${CONGLOMERATE_OWNED.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\p{N}_])`,
   'iu',
 );
+export const VB_STORES = Object.freeze(['Whole Foods', 'Sprouts', "Trader Joe's", 'Costco']);
 const VB_PRICE = /\$|\bprices?\b|\bcheap|\bcosts?\b|\bafford|\bdeal\b|\bsale\b/i;
 const VB_NEGATIVE = /\b(than|unlike|other brands?|big brands?|competitors?|worse|inferior|beats?)\b/i;
 const VB_STOPWORDS = new Set([
@@ -1683,10 +1684,16 @@ export function lintVettedBrands(entry) {
   for (const [i, brand] of brands.entries()) {
     const itemFail = (code, detail) => fail(code, `brand ${i + 1}: ${detail}`);
     if (!brand || typeof brand !== 'object' || Array.isArray(brand)
-      || Object.keys(brand).length !== keys.length
+      || Object.keys(brand).some((k) => !keys.includes(k) && k !== 'stores')
       || keys.some((k) => typeof brand[k] !== 'string' || !brand[k].trim())) {
-      itemFail('VB_KEYS', 'expected exactly name, why, source, owner, each a non-empty string');
+      itemFail('VB_KEYS', 'expected exactly name, why, source, owner (stores optional), each a non-empty string');
       continue;
+    }
+    if ('stores' in brand) {
+      const st = brand.stores;
+      if (!Array.isArray(st) || !st.length || st.some((x) => !VB_STORES.includes(x)) || new Set(st).size !== st.length) {
+        itemFail('VB_STORES', `stores must be a non-empty array of unique names from: ${VB_STORES.join(', ')}`);
+      }
     }
     const { name, why, source, owner } = brand;
     const normalized = name.trim().toLowerCase();
