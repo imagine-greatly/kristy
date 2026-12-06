@@ -181,7 +181,7 @@ HARD RULES — a card that breaks any of these is thrown away, not fixed:
   "perfectly safe" or that a documented risk is a myth.
 - NO PRICE. You do not know what anything costs. Relative words only ("cheaper per pound"),
   never a number and never a dollar sign.
-- NO NEGATIVE CLAIMS ABOUT A NAMED BRAND. Teach the label truth instead.
+- NO BRAND NAMES in any field you write; brand recs live only in vetted_brands, which you never write or edit. Teach the label truth instead.
 
 TIER — this describes WHAT KIND OF CLAIM the card makes, and a reader must always be able
 to tell them apart:

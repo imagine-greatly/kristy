@@ -45,7 +45,7 @@ guided shopping (10-02), concern register (10-18), fewer ingredients (10-19), so
    chlorine wash on bagged greens, sprout inhibitors on potatoes, rBST, ultra-pasteurization,
    packaging chemicals. The register is `docs/CONCERN-REGISTER.md`.
 5. **Small over big.** Small and local growers, farmers markets and small producers over national
-   brands, always generically. No brand is ever named, good or bad (non-negotiable #9).
+   brands, always generically. Brands are named only as Kristy-approved recs in a card's `vetted_brands`, never elsewhere, never criticised (non-negotiable #9).
 6. **How Kristy guides in the store.** The list comes first; shop mode walks it section by section.
    Shop mode shows two lines per item (headline + first tip), and that is where the voice and warmth
    live. Cards talk: the why at the shelf, not a label recital. Every label term gets a plain, true
