@@ -63,7 +63,8 @@ test('C2 each single defect yields exactly its code', () => {
 
 test('C2b stores is optional and closed-list', () => {
   assert.deepEqual(codes(withItem(0, { stores: ['Whole Foods', 'Sprouts'] })), [], 'valid stores');
-  assert.deepEqual(codes(withItem(0, { stores: ["Trader Joe's", 'Costco'] })), [], 'valid stores');
+  assert.deepEqual(codes(withItem(0, { stores: ['Sprouts', 'Costco'] })), [], 'valid stores');
+  assert.deepEqual(codes(withItem(0, { stores: ["Trader Joe's"] })), ['VB_STORES'], "Trader Joe's not allowed");
   assert.deepEqual(codes(BASE), [], 'absent stores');
   assert.deepEqual(codes(withItem(0, { stores: [] })), ['VB_STORES'], 'empty array');
   assert.deepEqual(codes(withItem(0, { stores: ['Kroger'] })), ['VB_STORES'], 'unknown store');

@@ -1644,7 +1644,7 @@ const VB_BLOCKED = new RegExp(
   `(?<![\\p{L}\\p{N}_])(?:${CONGLOMERATE_OWNED.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\p{N}_])`,
   'iu',
 );
-export const VB_STORES = Object.freeze(['Whole Foods', 'Sprouts', "Trader Joe's", 'Costco']);
+export const VB_STORES = Object.freeze(['Whole Foods', 'Sprouts', 'Costco']);
 const VB_PRICE = /\$|\bprices?\b|\bcheap|\bcosts?\b|\bafford|\bdeal\b|\bsale\b/i;
 const VB_NEGATIVE = /\b(than|unlike|other brands?|big brands?|competitors?|worse|inferior|beats?)\b/i;
 const VB_STOPWORDS = new Set([

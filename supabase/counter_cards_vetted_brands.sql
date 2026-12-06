@@ -5,7 +5,7 @@
 -- column fails.
 --
 -- vetted_brands: jsonb array of {name, why, source, owner, stores?}; stores is optional,
--- a non-empty array of unique names from Whole Foods, Sprouts, Trader Joe's, Costco
+-- a non-empty array of unique names from Whole Foods, Sprouts, Costco
 -- (lintVettedBrands VB_STORES). jsonb needs no schema change for it. The empty default fills
 -- existing rows; projectEntry always sends an array. This field is FREE.
 alter table counter_cards add column if not exists vetted_brands jsonb not null default '[]'::jsonb;
