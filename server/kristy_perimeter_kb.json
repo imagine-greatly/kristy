@@ -353,16 +353,19 @@
           ]
         },
         {
-          "name": "Rain Crow Ranch",
-          "why": "Beef born, raised and finished on open grass pastures, American Grassfed Association certified.",
-          "source": "https://raincrowranch.com/",
-          "owner": "Whisnant family ranch, Doniphan, Missouri."
-        },
-        {
           "name": "Eel River Organic Beef",
           "why": "Certified organic beef, 100% grass-fed and grass-finished, no antibiotics, hormones or feed additives.",
           "source": "https://www.meatpoultry.com/articles/26799-eel-river-organic-beef-expands-its-distribution",
           "owner": "Founder Clint Victorine with family ranches, Humboldt, California.",
+          "stores": [
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "Panorama Organic",
+          "why": "Certified organic beef, 100% grass-fed and grass-finished on rangeland of independent family ranches.",
+          "source": "https://www.cornucopia.org/scorecard/organic-beef-scorecard/panorama-organic/",
+          "owner": "34 independent family ranches; acquired in 2019 by a national poultry company.",
           "stores": [
             "Whole Foods"
           ]
@@ -821,6 +824,26 @@
           "owner": "Alexandre family, single-farm source.",
           "stores": [
             "Whole Foods"
+          ]
+        },
+        {
+          "name": "Vital Farms",
+          "why": "Pasture-raised hens with at least 108 square feet each on rotated pasture, Certified Humane.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/vital-farms-organic-pasture-raised-large-eggs-12ct-b00m1qwodw",
+          "owner": "Public benefit corporation and Certified B Corp; the founder is the largest holder.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Organic Valley",
+          "why": "Organic free-range hens with outdoor access and organic feed, from small family farms.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/organic-valley-organic-valley-organic-free-range-large-brown-eggs-18-count-free-range-hens-organic-non-gmo-feed-farmer-owned-co-op-b08qx1jtcx",
+          "owner": "Farmer-owned organic cooperative of small family farms.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
           ]
         }
       ]
@@ -1495,6 +1518,15 @@
           "stores": [
             "Whole Foods"
           ]
+        },
+        {
+          "name": "Straus Family Creamery",
+          "why": "Organic cream-top whole milk from family farms, not homogenized and never ultra-pasteurized.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/straus-family-creamery-straus-family-creamery-organic-whole-milk-minimally-processed-non-homogenized-cream-top-1-gallon-b079ndnjwq",
+          "owner": "Founder Albert Straus, executive chairman; a California benefit corporation.",
+          "stores": [
+            "Whole Foods"
+          ]
         }
       ]
     },
@@ -1618,8 +1650,8 @@
         },
         {
           "name": "Bellwether Farms",
-          "why": "Family-owned creamery; its ricotta lists Jersey cow milk, culture and salt only.",
-          "source": "https://bellwetherfarms.com/stores/",
+          "why": "Jersey cow basket ricotta made from cultured pasteurized Jersey milk and salt.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/bellwether-farms-ricotta-in-basket-jersey-cow-12-ounce-b00q7imybm",
           "owner": "Callahan family, family-owned.",
           "stores": [
             "Whole Foods",
@@ -1768,6 +1800,25 @@
           "why": "Organic whole milk yogurt with live cultures, from a family creamery since 1960.",
           "source": "https://www.wholefoodsmarket.com/grocery/product/nancy-s-yogurt-nancys-yogurt-organic-whole-milk-plain-yogurt-32-oz-b000vhwlhw",
           "owner": "Kesey family, three generations.",
+          "stores": [
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "Straus Family Creamery",
+          "why": "Organic whole milk yogurt with live cultures, vat-set with no thickeners or stabilizers.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/straus-family-creamery-straus-family-creamery-organic-european-style-whole-milk-yogurt-pourable-pasture-raised-32oz-b000o6gaue",
+          "owner": "Founder Albert Straus, executive chairman; a California benefit corporation.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
+        },
+        {
+          "name": "Seven Stars Farm",
+          "why": "Organic whole milk yogurt from its own grazing Jersey herd, unhomogenized, milk and cultures only.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/seven-stars-bakery-seven-stars-organic-dairy-yogurt-plain-32-oz-b078hsvk7j",
+          "owner": "Certified Biodynamic farm dairy, Chester County, Pennsylvania, since 1987.",
           "stores": [
             "Whole Foods"
           ]
@@ -3198,13 +3249,38 @@
           "name": "Force of Nature",
           "why": "Heritage slow-growth chicken with unrestricted pasture access and 100% organic feed, no antibiotics.",
           "source": "https://forceofnature.com/pages/chicken",
-          "owner": "Founder-led private company with minority venture backing."
+          "owner": "Founder-led private company with minority venture backing.",
+          "stores": [
+            "Whole Foods",
+            "Sprouts"
+          ]
         },
         {
-          "name": "Rain Crow Ranch",
-          "why": "Pasture-raised chicken from a family ranch, rated Step 4 by Global Animal Partnership.",
-          "source": "https://www.wholefoodsmarket.com/local/missouri",
-          "owner": "Whisnant family ranch, Doniphan, Missouri."
+          "name": "Bell & Evans",
+          "why": "Organic chicken from its own organic hatchery, fed organic grain, with outdoor access and air chilled.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/bell-evans-organic-chicken-whole-fryer-bagged-air-chilled-step-2-b0787w8cqg",
+          "owner": "Scott Sechler Sr., owner since 1986, run with his children.",
+          "stores": [
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "Joyce Farms Poulet Rouge",
+          "why": "Slow-growing heritage chicken raised on pasture by small family farms, air chilled.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/joyce-farms-joyce-foods-poulet-rouge-whole-chicken-b07c3ljhf6",
+          "owner": "Joyce family, third generation.",
+          "stores": [
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "Pine Manor Farms",
+          "why": "Organic, air-chilled chicken from about 130 family farms.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/pine-manor-pine-manor-organic-whole-chicken-b078867b7p",
+          "owner": "Miller family, farming since 1942.",
+          "stores": [
+            "Whole Foods"
+          ]
         }
       ]
     },
@@ -3340,10 +3416,13 @@
           ]
         },
         {
-          "name": "Rain Crow Ranch",
-          "why": "Pasture-raised pork from a family ranch, rated Step 4 by Global Animal Partnership.",
-          "source": "https://www.wholefoodsmarket.com/local/missouri",
-          "owner": "Whisnant family ranch, Doniphan, Missouri."
+          "name": "Niman Ranch",
+          "why": "Heritage-breed pork raised outdoors or in deeply bedded pens, no gestation crates, Certified Humane.",
+          "source": "https://nimanranch.com/our-meats/fresh-pork/",
+          "owner": "Over 700 independent family farms; owned since 2015 by a national poultry company.",
+          "stores": [
+            "Sprouts"
+          ]
         }
       ]
     },

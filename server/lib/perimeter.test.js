@@ -274,8 +274,11 @@ test('NO entry makes a negative factual claim about a named brand', () => {
   // legal exposure. Teach the category, never "Brand X is bad".
   const BRANDS =
     /\b(vital farms|eggland'?s?|chobani|fage|oikos|kirkland|great value|tyson|perdue|smithfield|kraft|nestl[eé]|general mills|kellogg'?s?|quaker oats|pepsico|coca[- ]cola|danone|unilever|conagra|hormel|applegate|trader joe'?s|walmart|kroger|safeway)\b/i;
+  // A curated vetted_brands row may carry a listed brand as its own `name` (positive-only,
+  // linted by lintVettedBrands); its why, owner and source, and all card prose, stay banned.
   for (const e of perimeterKb.entries) {
-    assert.doesNotMatch(JSON.stringify(e), BRANDS, `${e.id} must not name a brand`);
+    const scan = { ...e, vetted_brands: (e.vetted_brands || []).map(({ name, ...rest }) => rest) };
+    assert.doesNotMatch(JSON.stringify(scan), BRANDS, `${e.id} must not name a brand`);
   }
 });
 
