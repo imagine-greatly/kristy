@@ -279,6 +279,10 @@ test('NO entry makes a negative factual claim about a named brand', () => {
   for (const e of perimeterKb.entries) {
     const scan = { ...e, vetted_brands: (e.vetted_brands || []).map(({ name, ...rest }) => rest) };
     assert.doesNotMatch(JSON.stringify(scan), BRANDS, `${e.id} must not name a brand`);
+    // Only brands approved as rows (positive-only) pass by name; parents and others stay banned.
+    for (const { name } of e.vetted_brands || []) {
+      assert.doesNotMatch(name.replace(/\bvital farms\b/i, ''), BRANDS, `${e.id} vetted_brands name "${name}" is a banned brand`);
+    }
   }
 });
 
