@@ -10,7 +10,7 @@
 
 ## The stance — locked 2026-10-20, never revisited
 
-**Stance, locked 2026-10-20:** nature first, closest to source; organic a floor; per-item ladder + avoid list; small over big; 3-5 named “Kristy approved” brands per card (small, mission-driven owners, no conglomerates, positives only; local trusted counts); holistic sources judge, government = raw fact; “look for”.
+**Stance, locked 2026-10-20:** nature first, closest to source; organic a floor; per-item ladder + avoid list; small over big; 3-5 named “Kristy approved” brands per card (product quality decides, owner never: pasture, feed, grass-finished, regenerative; positives only; local trusted counts); holistic sources judge, government = raw fact; “look for”.
 
 Devon 2026-10-20: "lock it, you got it". Built from card alignment (10-14), cards talk (10-14),
 guided shopping (10-02), concern register (10-18), fewer ingredients (10-19), sourcing stance
@@ -1527,4 +1527,6 @@ trial, trip count, ask or entitlement):*
 8. **No price, ever.** Budget means cost-conscious selection; relative terms only.
 9. **No negative claims about named brands.** Teach the label truth instead.
 
-2026-12-02: brands unnamed -> 3-5 named Kristy-approved brands per card (small, mission-driven owners; conglomerates out; positives only), why: concept locked by Devon.
+2026-12-02: brands unnamed -> 3-5 named Kristy-approved brands per card (owner-screened; positives only), why: concept locked by Devon.
+
+2026-12-08: brand bar owner-screened -> product quality decides, owner never (PE/big owners fine if the product is top-rung), why: Devon.

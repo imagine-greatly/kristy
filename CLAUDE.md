@@ -71,7 +71,7 @@ repo. A dropped session leaves work in a state, not an instruction; never infer 
 
 A **grocery coach for the whole store**: scans vet packaged food, counter answers unpackaged food (meat/fish/eggs/produce/dairy/bulk), cart is center, haul reads the trip.
 **Kristy is not a calorie tracker.** No macro cards, meal logging, “logged it” UI or macro chat asides (`macroGuard`).
-**Stance, locked 2026-10-20:** nature first, closest to source; organic a floor; per-item ladder + avoid list; small over big; 3-5 named “Kristy approved” brands per card (small, mission-driven owners, no conglomerates, positives only; local trusted counts); holistic sources judge, government = raw fact; “look for”.
+**Stance, locked 2026-10-20:** nature first, closest to source; organic a floor; per-item ladder + avoid list; small over big; 3-5 named “Kristy approved” brands per card (product quality decides, owner never; positives only; local trusted counts); holistic sources judge, government = raw fact; “look for”.
 Accounts: `docs/DECISIONS.md`, “What Kristy is”/“The stance”.
 
 ## Non-negotiables
