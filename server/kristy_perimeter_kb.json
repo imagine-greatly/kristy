@@ -353,10 +353,10 @@
           ]
         },
         {
-          "name": "Eel River Organic Beef",
-          "why": "Certified organic beef, 100% grass-fed and grass-finished, no antibiotics, hormones or feed additives.",
-          "source": "https://www.meatpoultry.com/articles/26799-eel-river-organic-beef-expands-its-distribution",
-          "owner": "Founder Clint Victorine with family ranches, Humboldt, California.",
+          "name": "Simpson's Meats",
+          "why": "100% grass-fed beef, always on pasture, never in feedlots, traceable to the farm or ranch.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/simpson-farms-simpson-farms-ground-beef-85-lean-15-fat-b07f6cfsk9",
+          "owner": "Simpson's Meats, independent producer.",
           "stores": [
             "Whole Foods"
           ]
@@ -824,26 +824,6 @@
           "owner": "Alexandre family, single-farm source.",
           "stores": [
             "Whole Foods"
-          ]
-        },
-        {
-          "name": "Vital Farms",
-          "why": "Pasture-raised hens with at least 108 square feet each on rotated pasture, Certified Humane.",
-          "source": "https://www.wholefoodsmarket.com/grocery/product/vital-farms-organic-pasture-raised-large-eggs-12ct-b00m1qwodw",
-          "owner": "Public benefit corporation and Certified B Corp; the founder is the largest holder.",
-          "stores": [
-            "Whole Foods",
-            "Sprouts"
-          ]
-        },
-        {
-          "name": "Organic Valley",
-          "why": "Organic free-range hens with outdoor access and organic feed, from small family farms.",
-          "source": "https://www.wholefoodsmarket.com/grocery/product/organic-valley-organic-valley-organic-free-range-large-brown-eggs-18-count-free-range-hens-organic-non-gmo-feed-farmer-owned-co-op-b08qx1jtcx",
-          "owner": "Farmer-owned organic cooperative of small family farms.",
-          "stores": [
-            "Whole Foods",
-            "Sprouts"
           ]
         }
       ]
@@ -1315,16 +1295,6 @@
       "delta": "Butter must be at least 80 percent milkfat, made from milk or cream alone.",
       "vetted_brands": [
         {
-          "name": "Kerrygold",
-          "why": "Pasteurized cream and salt, from grass-fed cows on family farms.",
-          "source": "https://www.wholefoodsmarket.com/grocery/product/kerrygold-kerrygold-pure-irish-butter-salted-8-oz-b0011ekwbq",
-          "owner": "Ornua, a co-operative owned by Irish dairy co-ops and about 14,000 farming families.",
-          "stores": [
-            "Whole Foods",
-            "Sprouts"
-          ]
-        },
-        {
           "name": "Nancy's",
           "why": "Cultured organic cream and sea salt, from pasture-raised cows on family farms.",
           "source": "https://nancysyogurt.com/products/organic-butter/",
@@ -1345,13 +1315,21 @@
           ]
         },
         {
-          "name": "Truly Grass Fed",
-          "why": "Butter from cows that are 95% grass-fed, non-GMO verified, made from summer milk.",
-          "source": "https://www.trulygrassfed.com/frequently-asked-questions/",
-          "owner": "Tirlan, an Irish farmer co-op of about 5,000 family farms.",
+          "name": "Kalona SuperNatural",
+          "why": "Organic butter from pasture-grazed cows on small family farms, no GMOs, pesticides, antibiotics or hormones.",
+          "source": "https://www.amazon.com/Kalona-Supernatural-Butter-Unsalted-16/dp/B06W557FVP",
+          "owner": "Kalona Organics, an Open Gates Group company; milk from small Amish and Mennonite farms.",
           "stores": [
-            "Whole Foods",
-            "Costco"
+            "Whole Foods"
+          ]
+        },
+        {
+          "name": "Straus Family Creamery",
+          "why": "Organic butter from cows grazing coastal grasses, no cows treated with antibiotics.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/straus-family-creamery-straus-family-creamery-organic-unsalted-european-style-butter-85-butterfat-1-lb-b00naj0i2s",
+          "owner": "Founder Albert Straus, executive chairman; a California benefit corporation.",
+          "stores": [
+            "Whole Foods"
           ]
         }
       ]
@@ -1626,25 +1604,6 @@
           "source": "https://kalonasupernatural.com/products/organic-raw-milk-buttermilk-cheddar",
           "owner": "Kalona Organics, an Open Gates Group company.",
           "stores": [
-            "Sprouts"
-          ]
-        },
-        {
-          "name": "Truly Grass Fed",
-          "why": "Cheddar of milk, salt, cultures and enzymes from grass-fed cows, aged 6 to 12 months.",
-          "source": "https://www.trulygrassfed.com/frequently-asked-questions/",
-          "owner": "Tirlan, an Irish farmer co-op of about 5,000 family farms.",
-          "stores": [
-            "Sprouts"
-          ]
-        },
-        {
-          "name": "Kerrygold",
-          "why": "Irish cheese of milk, salt, cultures and rennet, from grass-fed cows.",
-          "source": "https://shop.sprouts.com/store/sprouts/products/114647135-kerrygold-dubliner-cheese",
-          "owner": "Ornua, a co-operative owned by Irish dairy co-ops and about 14,000 farming families.",
-          "stores": [
-            "Whole Foods",
             "Sprouts"
           ]
         },
@@ -3399,18 +3358,9 @@
         },
         {
           "name": "Thompson Farms",
-          "why": "Pasture-raised, non-GMO pork processed on the family farm, rated Step 4 by Global Animal Partnership.",
-          "source": "https://thompsonfarms.com/collections/thompson-farms-pork",
+          "why": "Pasture-raised heritage pork, rated Step 5+ by Global Animal Partnership, no added hormones or antibiotics.",
+          "source": "https://www.wholefoodsmarket.com/grocery/product/thompson-farms-thompson-farms-pasture-raised-heritage-bone-in-pork-loin-chops-b07ds8rbnq",
           "owner": "Thompson family, farming since the 1940s.",
-          "stores": [
-            "Whole Foods"
-          ]
-        },
-        {
-          "name": "duBreton",
-          "why": "Organic pork, Certified Humane, from pigs fed non-GMO grains.",
-          "source": "https://www.dubreton.com/en-us/news/whole-foods-market-expands-distribution-dubreton-organic-pork-products",
-          "owner": "Fourth-generation family business, Quebec.",
           "stores": [
             "Whole Foods"
           ]
