@@ -28,7 +28,12 @@ export default function RootLayout() {
     <>
       <StatusBar style="dark" />
       {/* The active tab is green, never gold (paper.md section 7). */}
-      <NativeTabs tintColor={palette.green}>
+      <NativeTabs
+        tintColor={palette.green}
+        // Web only: its default tab pill is dark grey. Native keeps the system bar, as Swift did.
+        {...(Platform.OS === 'web'
+          ? { backgroundColor: palette.card, indicatorColor: palette.tint, labelStyle: { color: palette.ink } }
+          : {})}>
         <NativeTabs.Trigger name="index">
           <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf="house" />
