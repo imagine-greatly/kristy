@@ -4,7 +4,7 @@
 //   PW_REQUIRE=<global node_modules>/playwright/package.json node scripts/render-vetted-brands.mjs <dir> <shots dir>
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(process.env.PW_REQUIRE);
@@ -14,12 +14,14 @@ const types = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/tt
 const server = createServer(async (req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);
   try {
-    const body = await readFile(join(root, p));
+    const file = resolve(root, '.' + p);
+    if (!file.startsWith(resolve(root) + sep)) throw new Error('outside root');
+    const body = await readFile(file);
     res.writeHead(200, { 'content-type': types[extname(p)] ?? 'application/octet-stream' }).end(body);
   } catch {
     res.writeHead(200, { 'content-type': 'text/html' }).end(await readFile(join(root, 'index.html')));
   }
-}).listen(8082);
+}).listen(8082, 'localhost');
 
 const card = (slug, kind) => ({
   slug, kind, section: 'eggs_dairy', eyebrow: 'Fixture eyebrow', headline: 'Fixture headline.', tier: 'established',
