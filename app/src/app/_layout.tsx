@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+import { AuthProvider } from '@/auth/AuthProvider';
 import { palette } from '@/theme';
 import { webFonts } from '@/theme/fonts';
 
@@ -25,7 +26,7 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <>
+    <AuthProvider>
       <StatusBar style="dark" />
       {/* The active tab is green, never gold (paper.md section 7). */}
       <NativeTabs
@@ -54,6 +55,6 @@ export default function RootLayout() {
           />
         </NativeTabs.Trigger>
       </NativeTabs>
-    </>
+    </AuthProvider>
   );
 }

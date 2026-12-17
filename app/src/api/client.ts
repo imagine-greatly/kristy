@@ -1,5 +1,5 @@
 // kristy-ios Networking/APIClient.swift + APIError.swift: the one place that speaks HTTP to the
-// Kristy server. No grocery knowledge here; endpoints live in counter.ts.
+// Kristy server. No grocery knowledge here.
 // Pure TS (no react-native import) so node scripts and tests use this exact file.
 
 export type APIError =
@@ -30,7 +30,6 @@ export function refusalLine(e: unknown): string | null {
 }
 
 // Auth is a capability, not a branch: read at call time, null for a guest, header absent.
-// Sign-in (a later piece) calls setTokenProvider.
 type TokenProvider = () => Promise<string | null> | string | null;
 let tokenProvider: TokenProvider = () => null;
 export function setTokenProvider(provider: TokenProvider): void {
@@ -66,13 +65,14 @@ function throwIfFailure(body: unknown, status: number): void {
 }
 
 async function send<T>(
-  method: 'GET' | 'POST',
+  method: 'GET' | 'POST' | 'DELETE',
   path: string,
   decode: (raw: unknown, path: string) => T,
   body?: unknown,
 ): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' };
   const token = await tokenProvider();
+  if (method === 'DELETE' && !token) throw new APIFailure({ kind: 'unauthorized' });
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
@@ -105,6 +105,7 @@ async function send<T>(
 }
 
 export const http = {
+  delete: <T>(path: string, decode: (raw: unknown, path: string) => T) => send('DELETE', path, decode),
   get: <T>(path: string, decode: (raw: unknown, path: string) => T) => send('GET', path, decode),
   post: <T>(path: string, body: unknown, decode: (raw: unknown, path: string) => T) =>
     send('POST', path, decode, body),

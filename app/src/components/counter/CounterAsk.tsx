@@ -48,7 +48,11 @@ export function CounterAsk({ onAnswerChange }: { onAnswerChange: (hasAnswer: boo
       <View style={styles.field}>
         <TextInput
           value={query}
-          onChangeText={setQuery}
+          onChangeText={(text) => {
+            setQuery(text);
+            // Clearing the question returns to browsing.
+            if (!text.trim()) setState({ tag: 'idle' });
+          }}
           onSubmitEditing={submit}
           editable={!loading}
           placeholder="Wild or farmed salmon?"

@@ -23,6 +23,7 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
+        "GIDClientID": "1025776347780-4glvjpho1b5g1navh9e7qaacbbv8k4av.apps.googleusercontent.com",
         "ITSAppUsesNonExemptEncryption": false,
         "UIUserInterfaceStyle": "Light",
         "UISupportedInterfaceOrientations": [
@@ -94,6 +95,9 @@
       ]
     ],
     "experiments": {
+      "inlineModules": {
+        "watchedDirectories": ["./src/auth/ios"]
+      },
       "typedRoutes": true,
       "reactCompiler": true
     }
