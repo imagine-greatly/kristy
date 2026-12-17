@@ -1,0 +1,85 @@
+{
+  "expo": {
+    "name": "Kristy Approved",
+    "slug": "kristy-approved",
+    "owner": "imagine-greatly",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "kristyapproved",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#E9E2D0",
+    "platforms": ["ios", "web"],
+    "ios": {
+      "bundleIdentifier": "com.kristyapproved.Kristy",
+      "buildNumber": "15",
+      "appleTeamId": "GQ6ND3DLFU",
+      "supportsTablet": false,
+      "usesAppleSignIn": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIUserInterfaceStyle": "Light",
+        "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
+        "NSCameraUsageDescription": "To scan a barcode, or photograph an ingredient label for Kristy Approved to read. Label photos are sent to be read and are never stored.",
+        "NSMicrophoneUsageDescription": "Kristy Approved listens while you say your list, so it lands in the field.",
+        "NSSpeechRecognitionUsageDescription": "Your spoken list is turned into text on this iPhone."
+      }
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#E9E2D0",
+          "image": "./assets/images/seal-coin.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/KristyFraunces-Display.ttf",
+            "./assets/fonts/KristyFraunces-Wordmark.ttf",
+            "./assets/fonts/KristyFraunces-Lead.ttf",
+            "./assets/fonts/KristyFraunces-DeckLead.ttf",
+            "./assets/fonts/KristyFraunces-Voice.ttf",
+            "./assets/fonts/KristyInter-Regular.ttf",
+            "./assets/fonts/KristyInter-Medium.ttf",
+            "./assets/fonts/KristyInter-SemiBold.ttf"
+          ]
+        }
+      ],
+      "expo-dev-client",
+      "expo-secure-store",
+      "expo-apple-authentication",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "To scan a barcode, or photograph an ingredient label for Kristy Approved to read. Label photos are sent to be read and are never stored.",
+          "microphonePermission": "Kristy Approved listens while you say your list, so it lands in the field.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "To scan a barcode, or photograph an ingredient label for Kristy Approved to read. Label photos are sent to be read and are never stored.",
+          "microphonePermission": "Kristy Approved listens while you say your list, so it lands in the field.",
+          "photosPermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
