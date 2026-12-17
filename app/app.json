@@ -9,7 +9,10 @@
     "scheme": "kristyapproved",
     "userInterfaceStyle": "light",
     "backgroundColor": "#E9E2D0",
-    "platforms": ["ios", "web"],
+    "platforms": [
+      "ios",
+      "web"
+    ],
     "ios": {
       "bundleIdentifier": "com.kristyapproved.Kristy",
       "buildNumber": "15",
@@ -22,7 +25,9 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "UIUserInterfaceStyle": "Light",
-        "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait"
+        ],
         "NSCameraUsageDescription": "To scan a barcode, or photograph an ingredient label for Kristy Approved to read. Label photos are sent to be read and are never stored.",
         "NSMicrophoneUsageDescription": "Kristy Approved listens while you say your list, so it lands in the field.",
         "NSSpeechRecognitionUsageDescription": "Your spoken list is turned into text on this iPhone."
@@ -37,9 +42,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#E9E2D0",
-          "image": "./assets/images/seal-coin.png",
-          "imageWidth": 120
+          "backgroundColor": "#E9E2D0"
         }
       ],
       [
@@ -74,6 +77,19 @@
           "cameraPermission": "To scan a barcode, or photograph an ingredient label for Kristy Approved to read. Label photos are sent to be read and are never stored.",
           "microphonePermission": "Kristy Approved listens while you say your list, so it lands in the field.",
           "photosPermission": false
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Kristy Approved listens while you say your list, so it lands in the field.",
+          "speechRecognitionPermission": "Your spoken list is turned into text on this iPhone."
+        }
+      ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.1025776347780-4glvjpho1b5g1navh9e7qaacbbv8k4av"
         }
       ]
     ],
